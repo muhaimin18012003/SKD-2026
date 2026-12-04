@@ -36,6 +36,28 @@
     .combo-glow {
       animation: pulseGlow 2s infinite;
     }
+    @keyframes slideDownFade {
+      from { opacity: 0; transform: translateY(-4px); }
+      to { opacity: 1; transform: translateY(0); }
+    }
+    .helper-animate {
+      animation: slideDownFade 0.18s ease-out;
+    }
+    .kw-trap {
+      background: #fee2e2;
+      color: #991b1b;
+      border: 1px solid #fca5a5;
+      padding: 0 4px;
+      border-radius: 4px;
+      font-weight: 800;
+    }
+    .kw-anchor {
+      background: #fef3c7;
+      color: #92400e;
+      padding: 0 3px;
+      border-radius: 4px;
+      font-weight: 700;
+    }
   </style>
 </head>
 <body class="bg-slate-100 text-slate-800 min-h-screen flex flex-col selection:bg-blue-900 selection:text-white">
@@ -118,13 +140,13 @@
         <div class="bg-gradient-to-r from-blue-950 via-blue-900 to-slate-900 p-6 sm:p-8 text-white relative overflow-hidden">
           <div class="relative z-10 max-w-3xl">
             <span class="inline-flex items-center gap-1.5 px-3 py-1 rounded-full text-xs font-bold bg-amber-400/20 text-amber-300 border border-amber-400/30 mb-3">
-              ★ Standar BKN 2026 • Penalaran Induktif, Matriks &amp; Kasus HOTS
+              ★ Standar BKN 2026 • Asisten Cerdas, Stopwatch &amp; Kalkulator Mini
             </span>
             <h2 class="text-2xl sm:text-3xl font-extrabold tracking-tight leading-snug">
               Taklukkan SKD CPNS 2026 Seperti Bermain RPG
             </h2>
             <p class="text-slate-200 text-sm sm:text-base mt-2 leading-relaxed">
-              Latihan soal HOTS terkalibrasi kisi-kisi terbaru dengan antarmuka CAT BKN realistis, sistem kenaikan pangkat ASN, bonus <em>Combo Streak</em>, pembahasan trik rahasia, dan generator otomatis <strong>15 Soal Baru (5 TWK • 5 TIU • 5 TKP)</strong>.
+              Latihan soal HOTS terkalibrasi kisi-kisi terbaru lengkap dengan <strong>Stopwatch per Soal</strong>, <strong>Cara Rumus</strong>, <strong>Spoiler Halus</strong>, <strong>Eliminasi 50:50</strong>, <strong>Sorot Kata Kunci</strong>, dan <strong>Coretan + Kalkulator Mini</strong> tanpa membocorkan jawaban.
             </p>
           </div>
           <div class="hidden md:block absolute right-6 bottom-4 opacity-10 text-8xl font-black select-none">2026</div>
@@ -137,12 +159,10 @@
             <div class="flex flex-wrap items-center justify-between gap-2">
               <h3 class="text-sm font-bold uppercase tracking-wider text-slate-500">Pilih Mode Simulasi CAT</h3>
               <div class="flex flex-wrap items-center gap-2">
-                <!-- Toggle Timer Option -->
                 <label class="flex items-center gap-1.5 bg-slate-100 px-3 py-1.5 rounded-xl border border-slate-200 cursor-pointer select-none">
                   <input type="checkbox" id="timerToggleCheckbox" checked onchange="toggleTimerSetting(this.checked)" class="w-3.5 h-3.5 accent-blue-950 rounded cursor-pointer" />
                   <span class="text-xs font-bold text-slate-700">Gunakan Timer</span>
                 </label>
-                <!-- Passing Grade Formasi Selector -->
                 <div class="flex items-center gap-2 bg-slate-100 px-3 py-1.5 rounded-xl border border-slate-200">
                   <label for="pgCategorySelect" class="text-xs font-bold text-slate-700">Jalur PG:</label>
                   <select id="pgCategorySelect" onchange="changePgCategory(this.value)" class="text-xs font-bold text-blue-950 bg-transparent focus:outline-none cursor-pointer">
@@ -241,13 +261,21 @@
     <section id="examView" class="hidden flex-1 flex flex-col lg:flex-row gap-4 sm:gap-5">
       <!-- Left Main Question Panel -->
       <div class="flex-1 bg-white rounded-2xl shadow-sm border border-slate-200 flex flex-col overflow-hidden">
-        <!-- Question Header -->
-        <div class="px-4 sm:px-6 py-3.5 bg-slate-50 border-b border-slate-200 flex flex-wrap items-center justify-between gap-2">
-          <div class="flex items-center gap-2">
+        <!-- Question Header + Per-Question Stopwatch -->
+        <div class="px-4 sm:px-6 py-3 bg-slate-50 border-b border-slate-200 flex flex-wrap items-center justify-between gap-2">
+          <div class="flex flex-wrap items-center gap-2">
             <span id="qNumberLabel" class="px-3 py-1 rounded-lg bg-blue-950 text-white font-bold text-xs sm:text-sm">Soal No. 1</span>
             <span id="qCategoryLabel" class="px-2.5 py-1 rounded-lg bg-amber-100 text-amber-900 font-bold text-xs">TWK • Nasionalisme</span>
           </div>
-          <span id="qPointsLabel" class="text-xs font-semibold text-slate-500">Bobot: Benar +5, Salah 0</span>
+          <div class="flex flex-wrap items-center gap-2">
+            <!-- Stopwatch Pacing per Soal -->
+            <span id="qStopwatchBadge" title="Target ideal CAT BKN: maksimal 54 detik per soal" class="inline-flex items-center gap-1.5 px-2.5 py-1 rounded-lg border font-mono text-xs font-extrabold bg-emerald-50 border-emerald-300 text-emerald-800 transition-colors">
+              <span>⏱️</span>
+              <span id="qStopwatchTime">00:00</span>
+              <span id="qStopwatchStatus" class="text-[10px] font-sans font-bold">• Cepat</span>
+            </span>
+            <span id="qPointsLabel" class="text-xs font-semibold text-slate-500">Bobot: Benar +5, Salah 0</span>
+          </div>
         </div>
 
         <!-- Question Body -->
@@ -255,7 +283,53 @@
           <div id="qStimulus" class="hidden p-4 rounded-xl bg-slate-50 border-l-4 border-blue-900 text-xs sm:text-sm text-slate-700 leading-relaxed whitespace-pre-line"></div>
           <div id="qMatrixContainer" class="hidden"></div>
           <p id="qText" class="text-sm sm:text-base font-medium text-slate-900 leading-relaxed whitespace-pre-line"></p>
-          <div id="qOptions" class="space-y-2.5 pt-2"></div>
+
+          <!-- ==================== SMART SKD ASSISTANT BAR (NO DIRECT ANSWERS) ==================== -->
+          <div class="rounded-2xl bg-slate-50 border border-slate-200 p-3 space-y-2.5">
+            <div class="flex flex-wrap items-center justify-between gap-2">
+              <span class="text-[11px] font-extrabold uppercase tracking-wider text-blue-950 flex items-center gap-1.5">
+                <span>🧭</span> Asisten Pengerjaan Soal
+                <span class="font-medium normal-case text-slate-500 hidden sm:inline">(Tanpa bocor jawaban)</span>
+              </span>
+              <span id="helperUsageNote" class="text-[10px] font-semibold text-slate-500">
+                Tip: Klik ✂ di opsi untuk coret manual
+              </span>
+            </div>
+
+            <!-- 5 Action Buttons -->
+            <div class="grid grid-cols-5 gap-1.5 sm:gap-2">
+              <button type="button" onclick="toggleHelperTab('formula')" id="btnHelperFormula" class="helper-tab-btn px-1.5 py-2 rounded-xl border border-slate-200 bg-white hover:border-blue-800 hover:bg-blue-50/50 text-slate-700 transition flex flex-col sm:flex-row items-center justify-center gap-1 cursor-pointer">
+                <span class="text-sm leading-none">📐</span>
+                <span class="text-[10px] sm:text-xs font-bold leading-tight">Rumus</span>
+              </button>
+
+              <button type="button" onclick="toggleHelperTab('spoiler')" id="btnHelperSpoiler" class="helper-tab-btn px-1.5 py-2 rounded-xl border border-slate-200 bg-white hover:border-amber-500 hover:bg-amber-50/60 text-slate-700 transition flex flex-col sm:flex-row items-center justify-center gap-1 cursor-pointer">
+                <span class="text-sm leading-none">👀</span>
+                <span class="text-[10px] sm:text-xs font-bold leading-tight">Spoiler</span>
+              </button>
+
+              <button type="button" onclick="applyFiftyFifty()" id="btnHelper5050" class="helper-tab-btn px-1.5 py-2 rounded-xl border border-slate-200 bg-white hover:border-rose-500 hover:bg-rose-50/60 text-slate-700 transition flex flex-col sm:flex-row items-center justify-center gap-1 cursor-pointer disabled:opacity-50 disabled:cursor-not-allowed">
+                <span class="text-sm leading-none">✂️</span>
+                <span class="text-[10px] sm:text-xs font-bold leading-tight">50:50</span>
+              </button>
+
+              <button type="button" onclick="toggleKeywordHighlight()" id="btnHelperKeywords" class="helper-tab-btn px-1.5 py-2 rounded-xl border border-slate-200 bg-white hover:border-amber-600 hover:bg-amber-50/60 text-slate-700 transition flex flex-col sm:flex-row items-center justify-center gap-1 cursor-pointer">
+                <span class="text-sm leading-none">🔍</span>
+                <span class="text-[10px] sm:text-xs font-bold leading-tight">Kunci</span>
+              </button>
+
+              <button type="button" onclick="toggleHelperTab('scratch')" id="btnHelperScratch" class="helper-tab-btn px-1.5 py-2 rounded-xl border border-slate-200 bg-white hover:border-emerald-600 hover:bg-emerald-50/60 text-slate-700 transition flex flex-col sm:flex-row items-center justify-center gap-1 cursor-pointer">
+                <span class="text-sm leading-none">📝</span>
+                <span class="text-[10px] sm:text-xs font-bold leading-tight">Coretan</span>
+              </button>
+            </div>
+
+            <!-- Collapsible Helper Drawer -->
+            <div id="helperDrawer" class="hidden rounded-xl bg-white border border-blue-200 p-3.5 text-xs sm:text-sm text-slate-700 shadow-xs helper-animate"></div>
+          </div>
+
+          <!-- Options List -->
+          <div id="qOptions" class="space-y-2.5 pt-1"></div>
         </div>
 
         <!-- CAT Bottom Control Bar -->
@@ -354,7 +428,7 @@
         </div>
 
         <div class="pt-3 border-t border-slate-200 space-y-2">
-          <button onclick="confirmFinishExam()" class="w-full py-3 px-4 rounded-xl bg-gradient-to-r from-emerald-600 to-teal-700 hover:from-emerald-500 hover:to-teal-600 text-white font-bold text-sm shadow-md transition cursor-pointer">
+          <button onclick="confirmFinishExam(this)" class="w-full py-3 px-4 rounded-xl bg-gradient-to-r from-emerald-600 to-teal-700 hover:from-emerald-500 hover:to-teal-600 text-white font-bold text-sm shadow-md transition cursor-pointer">
             Selesai Ujian &amp; Lihat Rapor
           </button>
           <button onclick="abortToLobby()" class="w-full py-2 px-3 rounded-xl text-xs font-semibold text-slate-500 hover:text-rose-600 hover:bg-rose-50 transition cursor-pointer">
@@ -433,7 +507,7 @@
         <div class="flex flex-wrap items-center justify-between gap-3 border-b border-slate-200 pb-4">
           <div>
             <h3 class="font-bold text-lg text-slate-900">Bedah Pembahasan &amp; Trik Rahasia BKN</h3>
-            <p class="text-xs text-slate-500">Pelajari pola jebakan dan cara cepat mengeksekusi setiap nomor.</p>
+            <p class="text-xs text-slate-500">Pelajari pola jebakan, durasi jawab per nomor, dan cara cepat mengeksekusi setiap soal.</p>
           </div>
           <div class="flex flex-wrap gap-1.5" id="reviewFilters">
             <button onclick="filterReview('ALL')" data-filter="ALL" class="filter-btn px-3 py-1.5 rounded-xl text-xs font-bold bg-blue-950 text-white cursor-pointer">Semua Soal</button>
@@ -471,7 +545,7 @@
             <span id="apiKeyStatusBadge" class="px-2 py-0.5 rounded-md text-[10px] font-bold bg-slate-200 text-slate-700">Belum Diatur</span>
           </div>
           <p class="text-xs text-slate-600 leading-relaxed">
-            Masukkan API Key dari Google AI Studio (disimpan lokal di browser Anda). Setiap kali Anda klik <strong>Generate</strong>, soal lama otomatis diganti dengan <strong>15 soal baru acak (5 TWK, 5 TIU, 5 TKP)</strong>.
+            Masukkan API Key dari Google AI Studio (disimpan lokal di browser Anda). Selain untuk generate 15 soal baru, API Key ini juga mengaktifkan analisis <strong>Cara Rumus</strong> &amp; <strong>Spoiler Halus</strong> kontekstual di setiap soal.
           </p>
           <div class="flex flex-col sm:flex-row gap-2">
             <input type="password" id="geminiApiKeyInput" placeholder="Tempel API Key Gemini (AIzaSy...)" class="flex-1 px-3 py-2 rounded-xl border border-blue-300 bg-white font-mono text-xs focus:outline-none focus:ring-2 focus:ring-blue-900" />
@@ -485,6 +559,7 @@
               <select id="geminiModelSelect" onchange="saveGeminiModel(this.value)" class="text-xs font-semibold bg-white border border-blue-200 rounded-lg px-2 py-1 text-slate-800">
                 <option value="gemini-3-flash-preview">Gemini 3 Flash (Cepat &amp; Akurat)</option>
                 <option value="gemini-2.5-pro">Gemini 2.5 Pro (Penalaran Mendalam)</option>
+                <option value="gemini-2.5-flash">Gemini 2.5 Flash (Stabil)</option>
               </select>
             </div>
             <button onclick="autoGenerateQuestions(15)" class="px-3.5 py-1.5 rounded-xl bg-amber-500 hover:bg-amber-400 text-slate-950 font-extrabold text-xs shadow-xs transition cursor-pointer">
@@ -843,6 +918,17 @@
     let selectedGeminiModel = 'gemini-3-flash-preview';
     let isGeneratingAi = false;
 
+    // --- NEW: SMART QUESTION HELPER & PER-QUESTION STOPWATCH STATE ---
+    let questionTimeSpent = {}; // { [qId]: seconds }
+    let qStopwatchInterval = null;
+    let activeHelperTab = '';   // '' | 'formula' | 'spoiler' | 'scratch' | 'keywords' | '5050'
+    let helperCache = {};       // { [qId]: { formula?: {text, note}, spoiler?: {text, note} } }
+    let eliminatedAuto = {};    // { [qId]: ['A', 'D'] }
+    let manualStruck = {};      // { [qId]: { A: true } }
+    let keywordFlags = {};      // { [qId]: true/false }
+    let questionNotes = {};     // { [qId]: 'string' }
+    let questionCalcExpr = {};  // { [qId]: 'string' }
+
     const PG_CONFIGS = {
       UMUM: { label: 'Umum', twk: 65, tiu: 80, tkp: 166, total: 311 },
       CUMLAUDE: { label: 'Cum Laude & Diaspora', twk: 0, tiu: 85, tkp: 0, total: 311 },
@@ -871,6 +957,14 @@
     // =========================================================================
     // 3. INITIALIZATION & UI HELPERS
     // =========================================================================
+    function escapeHtml(str) {
+      return String(str || '')
+        .replace(/&/g, '&amp;')
+        .replace(/</g, '&lt;')
+        .replace(/>/g, '&gt;')
+        .replace(/"/g, '&quot;');
+    }
+
     function initApp() {
       const savedRpg = localStorage.getItem('skd2026_rpg');
       if (savedRpg) {
@@ -1054,7 +1148,6 @@
         comboBadge.className = 'px-2 py-1 rounded-lg bg-slate-800 border border-slate-700 text-xs font-extrabold text-slate-300 transition-all';
       }
 
-      // Update Header Cumulative Score & TWK/TIU/TKP Breakdown
       const totalPts = rpgStats.totalScore || 0;
       const twk = rpgStats.twk || { correct: 0, wrong: 0 };
       const tiu = rpgStats.tiu || { correct: 0, wrong: 0 };
@@ -1086,1030 +1179,49 @@
     }
 
     // =========================================================================
-    // 4. EXAM ENGINE & NAVIGATION
+    // 4. SMART SKD QUESTION ASSISTANT (STOPWATCH, RUMUS, SPOILER, 50:50, CORETAN)
     // =========================================================================
-    function startExam(mode) {
-      let pool = [];
-      if (mode === 'ALL') {
-        pool = [...questionBank];
-      } else {
-        pool = questionBank.filter(q => q.category === mode);
-      }
-
-      if (pool.length === 0) {
-        showToast('Belum ada soal untuk kategori ini. Silakan generate atau tambah paket soal terlebih dahulu.');
-        return;
-      }
-
-      activeQuestions = pool;
-      currentIndex = 0;
-      userAnswers = {};
-      doubtFlags = {};
-      timeRemaining = activeQuestions.length * 60;
-
-      document.getElementById('lobbyView').classList.add('hidden');
-      document.getElementById('resultView').classList.add('hidden');
-      document.getElementById('examView').classList.remove('hidden');
-
-      const timerBox = document.getElementById('timerBox');
-      timerBox.classList.remove('hidden');
-      timerBox.classList.add('flex');
-
-      if (isTimerEnabled) {
-        startTimer();
-      } else {
-        clearInterval(timerInterval);
-        timerBox.classList.remove('border-rose-500', 'text-rose-400');
-        timerBox.classList.add('border-amber-500/40', 'text-amber-300');
-        document.getElementById('timerDisplay').textContent = '∞ Santai';
-      }
-
-      updateLivePrediction();
-      renderNavGrid();
-      renderQuestion();
+    function formatSecondsMMSS(sec) {
+      const s = Math.max(0, Math.floor(sec || 0));
+      const m = String(Math.floor(s / 60)).padStart(2, '0');
+      const r = String(s % 60).padStart(2, '0');
+      return `${m}:${r}`;
     }
 
-    function startTimer() {
-      clearInterval(timerInterval);
-      updateTimerDisplay();
-      timerInterval = setInterval(() => {
-        timeRemaining--;
-        updateTimerDisplay();
-        if (timeRemaining <= 0) {
-          clearInterval(timerInterval);
-          showToast('Waktu ujian habis! Sistem otomatis memproses nilai Anda.');
-          finishExam();
-        }
+    function startQuestionStopwatch() {
+      stopQuestionStopwatch();
+      updateQuestionStopwatchUI();
+      qStopwatchInterval = setInterval(() => {
+        const q = activeQuestions[currentIndex];
+        if (!q) return;
+        questionTimeSpent[q.id] = (questionTimeSpent[q.id] || 0) + 1;
+        updateQuestionStopwatchUI();
       }, 1000);
     }
 
-    function updateTimerDisplay() {
-      const mins = Math.floor(Math.max(0, timeRemaining) / 60);
-      const secs = Math.max(0, timeRemaining) % 60;
-      const formatted = `${String(mins).padStart(2, '0')}:${String(secs).padStart(2, '0')}`;
-      const display = document.getElementById('timerDisplay');
-      const box = document.getElementById('timerBox');
-      display.textContent = formatted;
-
-      if (timeRemaining <= 60) {
-        box.classList.add('border-rose-500', 'text-rose-400');
-        box.classList.remove('border-amber-500/40', 'text-amber-300');
-      } else {
-        box.classList.remove('border-rose-500', 'text-rose-400');
-        box.classList.add('border-amber-500/40', 'text-amber-300');
+    function stopQuestionStopwatch() {
+      if (qStopwatchInterval) {
+        clearInterval(qStopwatchInterval);
+        qStopwatchInterval = null;
       }
     }
 
-    function renderQuestion() {
+    function updateQuestionStopwatchUI() {
       const q = activeQuestions[currentIndex];
-      document.getElementById('qNumberLabel').textContent = `Soal No. ${currentIndex + 1} dari ${activeQuestions.length}`;
-      document.getElementById('qCategoryLabel').textContent = `${q.category} • ${q.subtopic}`;
-      document.getElementById('qPointsLabel').textContent = q.category === 'TKP'
-        ? 'Bobot TKP: Skala Poin 1 – 5'
-        : 'Bobot: Benar +5, Salah/Kosong 0';
+      if (!q) return;
+      const sec = questionTimeSpent[q.id] || 0;
+      const badge = document.getElementById('qStopwatchBadge');
+      const timeEl = document.getElementById('qStopwatchTime');
+      const statusEl = document.getElementById('qStopwatchStatus');
+      if (!badge || !timeEl || !statusEl) return;
 
-      const stimEl = document.getElementById('qStimulus');
-      if (q.stimulus && q.stimulus.trim() !== '') {
-        stimEl.textContent = q.stimulus;
-        stimEl.classList.remove('hidden');
+      timeEl.textContent = formatSecondsMMSS(sec);
+
+      if (sec <= 35) {
+        badge.className = 'inline-flex items-center gap-1.5 px-2.5 py-1 rounded-lg border font-mono text-xs font-extrabold bg-emerald-50 border-emerald-300 text-emerald-800 transition-colors';
+        statusEl.textContent = '• Cepat';
+      } else if (sec <= 54) {
+        badge.className = 'inline-flex items-center gap-1.5 px-2.5 py-1 rounded-lg border font-mono text-xs font-extrabold bg-amber-50 border-amber-300 text-amber-900 transition-colors';
+        statusEl.textContent = '• Target ≤54d';
       } else {
-        stimEl.classList.add('hidden');
-      }
-
-      const matrixEl = document.getElementById('qMatrixContainer');
-      if (q.matrixData && Array.isArray(q.matrixData)) {
-        matrixEl.classList.remove('hidden');
-        let gridHtml = '<div class="max-w-md mx-auto bg-slate-100 p-3 rounded-2xl border border-slate-300"><div class="grid grid-cols-3 gap-2">';
-        q.matrixData.forEach(row => {
-          row.forEach(cell => {
-            const isTarget = cell.includes('?');
-            gridHtml += `<div class="p-3 rounded-xl text-center text-xs font-bold whitespace-pre-line flex items-center justify-center min-h-[68px] ${
-              isTarget
-                ? 'bg-amber-100 border-2 border-dashed border-amber-500 text-amber-900 text-sm'
-                : 'bg-white border border-slate-200 text-slate-800 shadow-xs'
-            }">${cell}</div>`;
-          });
-        });
-        gridHtml += '</div></div>';
-        matrixEl.innerHTML = gridHtml;
-      } else {
-        matrixEl.classList.add('hidden');
-        matrixEl.innerHTML = '';
-      }
-
-      document.getElementById('qText').textContent = q.question;
-
-      const optionsContainer = document.getElementById('qOptions');
-      const selectedLabel = userAnswers[q.id];
-      optionsContainer.innerHTML = q.options.map(opt => {
-        const isSelected = selectedLabel === opt.label;
-        return `
-          <button onclick="selectOption('${opt.label}')" class="w-full text-left p-3.5 sm:p-4 rounded-xl border-2 transition flex items-start gap-3 cursor-pointer ${
-            isSelected
-              ? 'border-blue-900 bg-blue-50/80 shadow-xs'
-              : 'border-slate-200 bg-white hover:border-slate-300 hover:bg-slate-50'
-          }">
-            <span class="w-7 h-7 rounded-lg flex items-center justify-center text-xs font-extrabold shrink-0 mt-0.5 ${
-              isSelected
-                ? 'bg-blue-950 text-amber-300'
-                : 'bg-slate-100 text-slate-700 border border-slate-300'
-            }">${opt.label}</span>
-            <span class="text-xs sm:text-sm text-slate-800 leading-relaxed">${opt.text}</span>
-          </button>
-        `;
-      }).join('');
-
-      document.getElementById('btnPrev').disabled = currentIndex === 0;
-      const doubtBtn = document.getElementById('btnDoubt');
-      if (doubtFlags[q.id]) {
-        doubtBtn.classList.add('bg-amber-400', 'text-slate-950', 'border-amber-500');
-        doubtBtn.classList.remove('bg-amber-50', 'text-amber-800');
-      } else {
-        doubtBtn.classList.remove('bg-amber-400', 'text-slate-950', 'border-amber-500');
-        doubtBtn.classList.add('bg-amber-50', 'text-amber-800');
-      }
-
-      const nextBtn = document.getElementById('btnSaveNext');
-      nextBtn.textContent = currentIndex === activeQuestions.length - 1
-        ? 'Simpan & Cek Nomor 1'
-        : 'Simpan & Lanjutkan →';
-
-      renderNavGrid();
-    }
-
-    function selectOption(label) {
-      const q = activeQuestions[currentIndex];
-      userAnswers[q.id] = label;
-      renderQuestion();
-      updateLivePrediction();
-    }
-
-    function toggleDoubt() {
-      const q = activeQuestions[currentIndex];
-      doubtFlags[q.id] = !doubtFlags[q.id];
-      renderQuestion();
-    }
-
-    function saveAndNext() {
-      if (currentIndex < activeQuestions.length - 1) {
-        currentIndex++;
-      } else {
-        currentIndex = 0;
-      }
-      renderQuestion();
-    }
-
-    function skipQuestion() {
-      saveAndNext();
-    }
-
-    function prevQuestion() {
-      if (currentIndex > 0) {
-        currentIndex--;
-        renderQuestion();
-      }
-    }
-
-    function jumpToQuestion(idx) {
-      currentIndex = idx;
-      renderQuestion();
-    }
-
-    function renderNavGrid() {
-      const grid = document.getElementById('navGrid');
-      let answeredCount = 0;
-
-      grid.innerHTML = activeQuestions.map((q, idx) => {
-        const hasAns = Boolean(userAnswers[q.id]);
-        const isDoubt = Boolean(doubtFlags[q.id]);
-        const isCurrent = idx === currentIndex;
-        if (hasAns) answeredCount++;
-
-        let colorClass = 'bg-rose-600 text-white border-rose-700';
-        if (isDoubt) {
-          colorClass = 'bg-amber-400 text-slate-950 border-amber-500';
-        } else if (hasAns) {
-          colorClass = 'bg-emerald-600 text-white border-emerald-700';
-        }
-
-        const ringClass = isCurrent ? 'ring-2 ring-offset-2 ring-blue-950 scale-105' : '';
-
-        return `
-          <button onclick="jumpToQuestion(${idx})" class="h-9 rounded-lg font-bold text-xs border transition cursor-pointer ${colorClass} ${ringClass}">
-            ${idx + 1}
-          </button>
-        `;
-      }).join('');
-
-      document.getElementById('answeredCounter').textContent = `${answeredCount}/${activeQuestions.length} Dijawab`;
-    }
-
-    function confirmFinishExam() {
-      const unanswered = activeQuestions.filter(q => !userAnswers[q.id]).length;
-      if (unanswered > 0) {
-        showToast(`Masih ada ${unanswered} soal belum dijawab. Klik sekali lagi pada tombol Selesai jika yakin ingin mengakhiri.`);
-        const btn = event.currentTarget;
-        if (btn.dataset.confirmed === 'true') {
-          btn.dataset.confirmed = 'false';
-          finishExam();
-        } else {
-          btn.dataset.confirmed = 'true';
-          setTimeout(() => { btn.dataset.confirmed = 'false'; }, 4000);
-        }
-        return;
-      }
-      finishExam();
-    }
-
-    function abortToLobby() {
-      clearInterval(timerInterval);
-      document.getElementById('timerBox').classList.add('hidden');
-      document.getElementById('timerBox').classList.remove('flex');
-      document.getElementById('examView').classList.add('hidden');
-      document.getElementById('lobbyView').classList.remove('hidden');
-      updateLobbyCounts();
-    }
-
-    // =========================================================================
-    // 5. ANALYTICS ENGINE, SKD 550 PROJECTION & RPG REWARDS
-    // =========================================================================
-    function finishExam() {
-      clearInterval(timerInterval);
-      document.getElementById('timerBox').classList.add('hidden');
-      document.getElementById('timerBox').classList.remove('flex');
-
-      let totalScore = 0;
-      let earnedXp = 0;
-      const subtopicStats = {};
-
-      const projData = computeSkdProjection();
-      const catStats = {
-        TWK: { score: 0, max: 0, count: 0, pg: projData.pg.twk, proj: projData.projTwk, pass: projData.twkOk },
-        TIU: { score: 0, max: 0, count: 0, pg: projData.pg.tiu, proj: projData.projTiu, pass: projData.tiuOk },
-        TKP: { score: 0, max: 0, count: 0, pg: projData.pg.tkp, proj: projData.projTkp, pass: projData.tkpOk }
-      };
-
-      activeQuestions.forEach(q => {
-        const ansLabel = userAnswers[q.id];
-        const chosenOpt = q.options.find(o => o.label === ansLabel);
-        const pts = chosenOpt ? chosenOpt.score : 0;
-
-        totalScore += pts;
-        catStats[q.category].score += pts;
-        catStats[q.category].max += 5;
-        catStats[q.category].count += 1;
-
-        if (!subtopicStats[q.subtopic]) {
-          subtopicStats[q.subtopic] = { category: q.category, score: 0, max: 0 };
-        }
-        subtopicStats[q.subtopic].score += pts;
-        subtopicStats[q.subtopic].max += 5;
-
-        if (pts === 5) {
-          rpgStats.streak += 1;
-          const mult = rpgStats.streak >= 5 ? 3 : (rpgStats.streak >= 3 ? 2 : 1);
-          earnedXp += 20 * mult;
-        } else {
-          rpgStats.streak = 0;
-          earnedXp += pts * 2;
-        }
-
-        // Accumulate lifetime stats per subtest
-        if (q.category === 'TWK') {
-          if (pts === 5) rpgStats.twk.correct += 1;
-          else rpgStats.twk.wrong += 1;
-        } else if (q.category === 'TIU') {
-          if (pts === 5) rpgStats.tiu.correct += 1;
-          else rpgStats.tiu.wrong += 1;
-        } else if (q.category === 'TKP') {
-          if (pts === 5) rpgStats.tkp.max += 1;
-          else rpgStats.tkp.sub += 1;
-        }
-      });
-
-      rpgStats.xp += earnedXp;
-      rpgStats.totalScore = (rpgStats.totalScore || 0) + totalScore;
-      localStorage.setItem('skd2026_rpg', JSON.stringify(rpgStats));
-
-      // Save full session snapshot + detailed review to history
-      const sessionSnapshot = {
-        id: `sesi-${Date.now()}`,
-        timestamp: new Date().toLocaleString('id-ID', { dateStyle: 'medium', timeStyle: 'short' }),
-        totalScore,
-        maxSessionScore: activeQuestions.length * 5,
-        projectedTotal: projData.totalProj,
-        overallPass: projData.overallPass,
-        pgLabel: projData.pg.label,
-        earnedXp,
-        subtestBreakdown: {
-          TWK: { score: catStats.TWK.score, max: catStats.TWK.max, correct: activeQuestions.filter(q => q.category === 'TWK' && (q.options.find(o => o.label === userAnswers[q.id])?.score === 5)).length, count: catStats.TWK.count },
-          TIU: { score: catStats.TIU.score, max: catStats.TIU.max, correct: activeQuestions.filter(q => q.category === 'TIU' && (q.options.find(o => o.label === userAnswers[q.id])?.score === 5)).length, count: catStats.TIU.count },
-          TKP: { score: catStats.TKP.score, max: catStats.TKP.max, maxCount: activeQuestions.filter(q => q.category === 'TKP' && (q.options.find(o => o.label === userAnswers[q.id])?.score === 5)).length, count: catStats.TKP.count }
-        },
-        questions: activeQuestions.map(q => ({
-          ...q,
-          userAnswer: userAnswers[q.id] || null
-        }))
-      };
-
-      examHistory.unshift(sessionSnapshot);
-      if (examHistory.length > 25) examHistory = examHistory.slice(0, 25);
-      localStorage.setItem('skd2026_history', JSON.stringify(examHistory));
-
-      updateRpgHeader();
-
-      document.getElementById('examView').classList.add('hidden');
-      document.getElementById('resultView').classList.remove('hidden');
-
-      const maxSessionScore = activeQuestions.length * 5;
-      document.getElementById('projectedTotalDisplay').textContent = `${projData.totalProj} / 550`;
-      document.getElementById('totalScoreDisplay').textContent = `${totalScore} / ${maxSessionScore}`;
-      document.getElementById('earnedXpDisplay').textContent = `+${earnedXp} XP`;
-
-      const verdictBadge = document.getElementById('finalVerdictBadge');
-      if (projData.overallPass) {
-        verdictBadge.textContent = `LULUS PG (${projData.pg.label.toUpperCase()})`;
-        verdictBadge.className = 'px-3 py-0.5 rounded-full text-xs font-extrabold bg-emerald-400 text-slate-950';
-        document.getElementById('resultHeadline').textContent = 'Selamat! Proyeksi SKD Anda Tembus Ambang Batas';
-      } else {
-        verdictBadge.textContent = `BELUM LULUS PG (${projData.pg.label.toUpperCase()})`;
-        verdictBadge.className = 'px-3 py-0.5 rounded-full text-xs font-extrabold bg-rose-500 text-white';
-        document.getElementById('resultHeadline').textContent = 'Perlu Peningkatan pada Subtes Kritis';
-      }
-
-      const subCardsEl = document.getElementById('subtestCards');
-      subCardsEl.innerHTML = Object.entries(catStats).map(([cat, data]) => {
-        if (data.count === 0) {
-          return `
-            <div class="p-4 rounded-2xl border border-slate-200 bg-slate-50 opacity-70">
-              <div class="text-xs font-bold text-slate-500">${cat}</div>
-              <div class="text-sm font-semibold text-slate-600 mt-1">Tidak diujikan pada sesi ini</div>
-            </div>
-          `;
-        }
-        const pct = Math.round((data.score / data.max) * 100);
-        const fullScaleMax = cat === 'TWK' ? 150 : (cat === 'TIU' ? 175 : 225);
-        const projVal = data.proj !== null ? data.proj : 0;
-        const passLabel = data.pg > 0
-          ? (data.pass ? `Lulus PG (≥${data.pg})` : `Di Bawah PG (<${data.pg})`)
-          : `Akurasi ${pct}%`;
-
-        return `
-          <div class="p-4 rounded-2xl border-2 ${data.pass ? 'border-emerald-200 bg-emerald-50/40' : 'border-rose-200 bg-rose-50/40'}">
-            <div class="flex items-center justify-between">
-              <span class="text-xs font-extrabold px-2.5 py-0.5 rounded-lg bg-slate-900 text-white">${cat}</span>
-              <span class="text-xs font-bold ${data.pass ? 'text-emerald-700' : 'text-rose-700'}">${passLabel}</span>
-            </div>
-            <div class="mt-3 flex items-baseline justify-between">
-              <div>
-                <div class="text-[10px] font-bold uppercase text-slate-500">Proyeksi Skala BKN</div>
-                <span class="text-2xl font-black text-slate-900">${projVal}</span>
-                <span class="text-xs text-slate-500 font-semibold">/ ${fullScaleMax}</span>
-              </div>
-              <div class="text-right">
-                <div class="text-[10px] text-slate-500">Skor Sesi</div>
-                <span class="text-sm font-bold text-slate-800">${data.score}/${data.max} (${pct}%)</span>
-              </div>
-            </div>
-            <div class="w-full h-2 bg-slate-200 rounded-full overflow-hidden mt-2">
-              <div class="h-full ${data.pass ? 'bg-emerald-600' : 'bg-rose-500'}" style="width: ${pct}%"></div>
-            </div>
-          </div>
-        `;
-      }).join('');
-
-      const chartEl = document.getElementById('subtopicChart');
-      const weakTopics = [];
-      chartEl.innerHTML = Object.entries(subtopicStats).map(([topic, info]) => {
-        const pct = Math.round((info.score / info.max) * 100);
-        if (pct < 80) weakTopics.push({ topic, category: info.category, pct });
-        const barColor = pct >= 80 ? 'bg-emerald-600' : (pct >= 60 ? 'bg-amber-500' : 'bg-rose-600');
-        return `
-          <div>
-            <div class="flex items-center justify-between text-xs font-semibold mb-1">
-              <span class="text-slate-800"><span class="text-slate-400 font-bold">[${info.category}]</span> ${topic}</span>
-              <span class="font-bold text-slate-700">${info.score}/${info.max} (${pct}%)</span>
-            </div>
-            <div class="w-full h-2.5 bg-slate-100 rounded-full overflow-hidden border border-slate-200">
-              <div class="h-full ${barColor} rounded-full transition-all duration-500" style="width: ${pct}%"></div>
-            </div>
-          </div>
-        `;
-      }).join('');
-
-      const recBox = document.getElementById('recommendationBox');
-      if (weakTopics.length === 0) {
-        recBox.innerHTML = `
-          <p class="font-semibold text-emerald-700">Performa Luar Biasa!</p>
-          <p>Seluruh sub-materi mencapai akurasi ≥ 80%. Pertahankan kecepatan analisis dan klik <strong>Ganti 15 Soal Baru</strong> untuk menguji ketajaman Anda pada variasi kasus HOTS 2026 berikutnya.</p>
-        `;
-      } else {
-        weakTopics.sort((a, b) => a.pct - b.pct);
-        const listHtml = weakTopics.map(w => `<li><strong>${w.topic} (${w.category})</strong> — Akurasi ${w.pct}%</li>`).join('');
-        recBox.innerHTML = `
-          <p>Berdasarkan analisis jawaban, sub-materi berikut menjadi prioritas utama evaluasi Anda:</p>
-          <ul class="list-disc pl-4 space-y-1 text-slate-800 font-medium">${listHtml}</ul>
-          <p class="pt-1 text-xs text-slate-500">Gunakan kotak <strong>Trik Rahasia BKN</strong> pada bedah pembahasan di bawah untuk menguasai pola eliminasi cepat.</p>
-        `;
-      }
-
-      currentFilter = 'ALL';
-      renderReviewList();
-    }
-
-    function filterReview(type) {
-      currentFilter = type;
-      document.querySelectorAll('.filter-btn').forEach(btn => {
-        if (btn.dataset.filter === type) {
-          btn.className = 'filter-btn px-3 py-1.5 rounded-xl text-xs font-bold bg-blue-950 text-white cursor-pointer';
-        } else {
-          btn.className = 'filter-btn px-3 py-1.5 rounded-xl text-xs font-bold bg-slate-100 text-slate-700 hover:bg-slate-200 cursor-pointer';
-        }
-      });
-      renderReviewList();
-    }
-
-    function renderReviewList() {
-      const container = document.getElementById('reviewList');
-      const items = activeQuestions.map((q, idx) => {
-        const ansLabel = userAnswers[q.id];
-        const chosenOpt = q.options.find(o => o.label === ansLabel);
-        const pts = chosenOpt ? chosenOpt.score : 0;
-        const isMax = pts === 5;
-        return { q, idx, ansLabel, pts, isMax };
-      }).filter(item => {
-        if (currentFilter === 'WRONG') return !item.isMax;
-        if (currentFilter === 'CORRECT') return item.isMax;
-        return true;
-      });
-
-      if (items.length === 0) {
-        container.innerHTML = `<div class="p-6 text-center text-sm text-slate-500 bg-slate-50 rounded-xl">Tidak ada soal pada filter kategori ini.</div>`;
-        return;
-      }
-
-      container.innerHTML = items.map(({ q, idx, ansLabel, pts, isMax }) => {
-        const bestOpt = q.options.reduce((a, b) => (a.score > b.score ? a : b));
-        const statusBadge = isMax
-          ? `<span class="px-2.5 py-1 rounded-lg bg-emerald-100 text-emerald-800 text-xs font-bold">✓ Maksimal (+${pts} Poin)</span>`
-          : `<span class="px-2.5 py-1 rounded-lg bg-rose-100 text-rose-800 text-xs font-bold">✕ Poin Anda: +${pts} (Maks +5)</span>`;
-
-        const optionsReview = q.options.map(opt => {
-          const isUserChoice = opt.label === ansLabel;
-          const isBestChoice = opt.label === bestOpt.label;
-          let style = 'border-slate-200 bg-white text-slate-700';
-          if (isBestChoice) style = 'border-emerald-500 bg-emerald-50/70 text-emerald-950 font-medium';
-          else if (isUserChoice && !isBestChoice) style = 'border-rose-400 bg-rose-50/70 text-rose-950';
-
-          const scoreTag = q.category === 'TKP'
-            ? `<span class="ml-auto text-[11px] font-bold px-2 py-0.5 rounded bg-slate-100 text-slate-700">Skor ${opt.score}</span>`
-            : (isBestChoice ? `<span class="ml-auto text-[11px] font-bold px-2 py-0.5 rounded bg-emerald-200 text-emerald-900">Kunci (+5)</span>` : '');
-
-          return `
-            <div class="p-2.5 rounded-xl border text-xs flex items-start gap-2.5 ${style}">
-              <span class="font-extrabold shrink-0">${opt.label}.</span>
-              <span class="flex-1">${opt.text}</span>
-              ${scoreTag}
-            </div>
-          `;
-        }).join('');
-
-        return `
-          <article class="p-4 sm:p-5 rounded-2xl border border-slate-200 bg-slate-50/60 space-y-3">
-            <div class="flex flex-wrap items-center justify-between gap-2">
-              <div class="flex items-center gap-2">
-                <span class="px-2.5 py-1 rounded-lg bg-blue-950 text-white text-xs font-bold">No. ${idx + 1}</span>
-                <span class="text-xs font-bold text-slate-600">${q.category} • ${q.subtopic}</span>
-              </div>
-              ${statusBadge}
-            </div>
-
-            ${q.stimulus ? `<div class="p-3 rounded-xl bg-white border-l-4 border-slate-400 text-xs text-slate-600 whitespace-pre-line">${q.stimulus}</div>` : ''}
-            <p class="text-xs sm:text-sm font-semibold text-slate-900 whitespace-pre-line">${q.question}</p>
-
-            <div class="space-y-1.5">${optionsReview}</div>
-
-            <div class="grid grid-cols-1 md:grid-cols-2 gap-3 pt-2">
-              <div class="p-3.5 rounded-xl bg-white border border-slate-200 text-xs leading-relaxed">
-                <div class="font-bold text-slate-900 mb-1">📘 Pembahasan Konsep:</div>
-                <p class="text-slate-600 whitespace-pre-line">${q.explanation}</p>
-              </div>
-              <div class="p-3.5 rounded-xl bg-amber-50 border border-amber-300 text-xs leading-relaxed">
-                <div class="font-bold text-amber-950 mb-1">⚡ Trik Rahasia Cepat BKN:</div>
-                <p class="text-amber-900 whitespace-pre-line">${q.secretTrick}</p>
-              </div>
-            </div>
-          </article>
-        `;
-      }).join('');
-    }
-
-    function returnToLobby() {
-      document.getElementById('resultView').classList.add('hidden');
-      document.getElementById('lobbyView').classList.remove('hidden');
-      updateLobbyCounts();
-    }
-
-    // =========================================================================
-    // 6. UNLIMITED JSON & GEMINI AUTO-GENERATOR (ALWAYS 15 BALANCED: 5-5-5)
-    // =========================================================================
-    function updateApiKeyStatusUi() {
-      const badge = document.getElementById('apiKeyStatusBadge');
-      const input = document.getElementById('geminiApiKeyInput');
-      const modelSel = document.getElementById('geminiModelSelect');
-      if (modelSel) modelSel.value = selectedGeminiModel;
-
-      if (userGeminiApiKey) {
-        badge.textContent = 'API Key Aktif ✓';
-        badge.className = 'px-2 py-0.5 rounded-md text-[10px] font-bold bg-emerald-100 text-emerald-800';
-        if (input) input.value = userGeminiApiKey;
-      } else {
-        badge.textContent = 'Belum Diatur';
-        badge.className = 'px-2 py-0.5 rounded-md text-[10px] font-bold bg-slate-200 text-slate-700';
-      }
-    }
-
-    function saveGeminiApiKey() {
-      const val = document.getElementById('geminiApiKeyInput').value.trim();
-      userGeminiApiKey = val;
-      localStorage.setItem('skd2026_gemini_key', val);
-      updateApiKeyStatusUi();
-      showToast(val ? 'API Key Gemini berhasil disimpan!' : 'API Key dihapus.');
-    }
-
-    function saveGeminiModel(val) {
-      selectedGeminiModel = val;
-      localStorage.setItem('skd2026_gemini_model', val);
-      showToast(`Model AI diubah ke ${val}`);
-    }
-
-    async function autoGenerateQuestions(count = 15, startImmediately = false) {
-      if (isGeneratingAi) return;
-
-      if (!userGeminiApiKey) {
-        openJsonModal();
-        showToast('Masukkan API Key Gemini terlebih dahulu untuk mengaktifkan Auto-Generate!');
-        return;
-      }
-
-      isGeneratingAi = true;
-      const lobbyBtn = document.getElementById('btnLobbyAutoGen');
-      const resultBtn = document.getElementById('btnResultAutoGen');
-      const origLobbyText = lobbyBtn ? lobbyBtn.innerHTML : '';
-      const origResultText = resultBtn ? resultBtn.innerHTML : '';
-
-      if (lobbyBtn) {
-        lobbyBtn.disabled = true;
-        lobbyBtn.innerHTML = '<span>⏳ Meracik 15 Soal HOTS Baru...</span>';
-      }
-      if (resultBtn) {
-        resultBtn.disabled = true;
-        resultBtn.innerHTML = '<span>⏳ Meracik 15 Soal Baru...</span>';
-      }
-
-      showToast('Menghubungi Gemini AI untuk mengganti paket dengan 15 soal baru (5 TWK, 5 TIU, 5 TKP)...');
-
-      const systemPrompt = `Anda adalah pembuat soal resmi SKD CPNS BKN 2026 tingkat HOTS (Higher Order Thinking Skills).
-Buat TEPAT 15 soal baru yang 100% orisinal dan berbeda dari paket sebelumnya dengan komposisi wajib:
-1. 5 soal TWK (masing-masing 1 soal untuk subtopik: Nasionalisme, Integritas, Bela Negara, Empat Konsensus Kebangsaan, dan Bahasa Indonesia; semua opsi harus bernuansa positif/etis agar menantang).
-2. 5 soal TIU (masing-masing 1 soal untuk subtopik: Silogisme 3 Premis, Penalaran Induktif, Penalaran Analitis, Perbandingan Kuantitatif 3 Data, dan Penalaran Figural/Logika Matriks).
-3. 5 soal TKP (masing-masing 1 soal untuk subtopik: Pelayanan Publik, Adaptasi terhadap Perkembangan TIK, Jejaring Kerja, Profesionalisme, dan Anti Radikalisme).
-
-Aturan skor mutlak:
-- Untuk TWK dan TIU: tepat 1 opsi benar bernilai score: 5, dan 4 opsi salah bernilai score: 0.
-- Untuk TKP: kelima opsi bernilai unik yaitu 5, 4, 3, 2, dan 1.`;
-
-      const randomSeed = Math.floor(Math.random() * 1000000);
-      const payload = {
-        contents: [
-          {
-            parts: [{ text: `Buatkan tepat 15 soal simulasi SKD CPNS 2026 tingkat HOTS yang benar-benar baru (5 TWK, 5 TIU, 5 TKP) dengan variasi tema kasus acak (Seed variasi: ${randomSeed}), lengkap dengan pembahasan dan trik cepat BKN.` }]
-          }
-        ],
-        systemInstruction: {
-          parts: [{ text: systemPrompt }]
-        },
-        generationConfig: {
-          temperature: 0.9,
-          responseMimeType: 'application/json',
-          responseSchema: {
-            type: 'ARRAY',
-            items: {
-              type: 'OBJECT',
-              properties: {
-                category: { type: 'STRING', enum: ['TWK', 'TIU', 'TKP'] },
-                subtopic: { type: 'STRING' },
-                stimulus: { type: 'STRING' },
-                question: { type: 'STRING' },
-                options: {
-                  type: 'ARRAY',
-                  items: {
-                    type: 'OBJECT',
-                    properties: {
-                      label: { type: 'STRING' },
-                      text: { type: 'STRING' },
-                      score: { type: 'INTEGER' }
-                    },
-                    required: ['label', 'text', 'score']
-                  }
-                },
-                explanation: { type: 'STRING' },
-                secretTrick: { type: 'STRING' }
-              },
-              required: ['category', 'subtopic', 'question', 'options', 'explanation', 'secretTrick']
-            }
-          }
-        }
-      };
-
-      const apiUrl = `https://generativelanguage.googleapis.com/v1beta/models/${selectedGeminiModel}:generateContent?key=${encodeURIComponent(userGeminiApiKey)}`;
-
-      try {
-        let response = null;
-        let lastError = null;
-        const delays = [1000, 2000, 4000];
-
-        for (let attempt = 0; attempt <= delays.length; attempt++) {
-          try {
-            response = await fetch(apiUrl, {
-              method: 'POST',
-              headers: { 'Content-Type': 'application/json' },
-              body: JSON.stringify(payload)
-            });
-            if (response.ok) break;
-            const errData = await response.json().catch(() => ({}));
-            lastError = new Error(errData?.error?.message || `HTTP ${response.status}`);
-            if (response.status === 400 || response.status === 403) break;
-          } catch (e) {
-            lastError = e;
-          }
-          if (attempt < delays.length) {
-            await new Promise(r => setTimeout(r, delays[attempt]));
-          }
-        }
-
-        if (!response || !response.ok) {
-          throw lastError || new Error('Gagal terhubung ke Gemini API.');
-        }
-
-        const result = await response.json();
-        const rawJsonText = result?.candidates?.[0]?.content?.parts?.[0]?.text;
-        if (!rawJsonText) {
-          throw new Error('Respons AI kosong atau tidak sesuai format.');
-        }
-
-        const parsed = JSON.parse(rawJsonText);
-        const mapped = parsed.map((item, idx) => ({
-          id: `ai-${Date.now()}-${idx}`,
-          category: item.category.toUpperCase(),
-          subtopic: item.subtopic || 'HOTS 2026',
-          stimulus: item.stimulus || '',
-          matrixData: null,
-          question: item.question,
-          options: item.options,
-          explanation: item.explanation,
-          secretTrick: item.secretTrick
-        }));
-
-        // Enforce exact order & balance: 5 TWK -> 5 TIU -> 5 TKP
-        const twkList = mapped.filter(q => q.category === 'TWK').slice(0, 5);
-        const tiuList = mapped.filter(q => q.category === 'TIU').slice(0, 5);
-        const tkpList = mapped.filter(q => q.category === 'TKP').slice(0, 5);
-        const balancedSet = [...twkList, ...tiuList, ...tkpList];
-
-        // Always REPLACE old question bank with the newly generated set
-        questionBank = balancedSet.length > 0 ? balancedSet : mapped;
-        userAnswers = {};
-        doubtFlags = {};
-
-        localStorage.setItem('skd2026_bank', JSON.stringify(questionBank));
-        updateLobbyCounts();
-        closeJsonModal();
-        showToast(`Paket diperbarui! ${questionBank.length} soal HOTS baru (${twkList.length} TWK, ${tiuList.length} TIU, ${tkpList.length} TKP) siap dikerjakan.`);
-
-        if (startImmediately) {
-          startExam('ALL');
-        }
-      } catch (err) {
-        showToast(`Gagal Auto-Generate: ${err.message}`);
-      } finally {
-        isGeneratingAi = false;
-        if (lobbyBtn) {
-          lobbyBtn.disabled = false;
-          lobbyBtn.innerHTML = origLobbyText;
-        }
-        if (resultBtn) {
-          resultBtn.disabled = false;
-          resultBtn.innerHTML = origResultText;
-        }
-      }
-    }
-
-    function openJsonModal() {
-      updateApiKeyStatusUi();
-      document.getElementById('jsonModal').classList.remove('hidden');
-    }
-
-    function closeJsonModal() {
-      document.getElementById('jsonModal').classList.add('hidden');
-    }
-
-    function copyGeneratorPrompt() {
-      const promptText = `Buatkan tepat 15 soal HOTS baru SKD CPNS 2026 (5 TWK, 5 TIU, dan 5 TKP sesuai kisi-kisi terbaru) dalam format JSON Array murni tanpa teks tambahan di luar JSON, mengikuti struktur persis berikut:
-[
-  {
-    "category": "TWK",
-    "subtopic": "Nasionalisme",
-    "stimulus": "",
-    "question": "Teks studi kasus HOTS...",
-    "options": [
-      { "label": "A", "text": "Opsi A", "score": 0 },
-      { "label": "B", "text": "Opsi B", "score": 5 },
-      { "label": "C", "text": "Opsi C", "score": 0 },
-      { "label": "D", "text": "Opsi D", "score": 0 },
-      { "label": "E", "text": "Opsi E", "score": 0 }
-    ],
-    "explanation": "Pembahasan detail...",
-    "secretTrick": "Trik cepat menjawab BKN..."
-  }
-]
-Catatan: Untuk kategori TKP, berikan bobot skor 5, 4, 3, 2, dan 1 pada kelima opsinya.`;
-
-      const tempInput = document.createElement('textarea');
-      tempInput.value = promptText;
-      document.body.appendChild(tempInput);
-      tempInput.select();
-      document.execCommand('copy');
-      document.body.removeChild(tempInput);
-
-      showToast('Prompt Generator Soal berhasil disalin! Paste di chat untuk membuat soal baru.');
-    }
-
-    function importJsonQuestions(replaceMode = true) {
-      const raw = document.getElementById('jsonInput').value.trim();
-      if (!raw) {
-        showToast('Tempelkan kode JSON soal terlebih dahulu.');
-        return;
-      }
-
-      try {
-        const cleaned = raw.replace(/^```json\s*/i, '').replace(/```\s*$/i, '').trim();
-        const parsed = JSON.parse(cleaned);
-
-        if (!Array.isArray(parsed) || parsed.length === 0) {
-          throw new Error('Format harus berupa array JSON berisi minimal 1 soal.');
-        }
-
-        const formatted = parsed.map((item, idx) => {
-          if (!item.category || !item.question || !Array.isArray(item.options)) {
-            throw new Error(`Soal ke-${idx + 1} tidak memiliki field wajib (category, question, options).`);
-          }
-          return {
-            id: `custom-${Date.now()}-${idx}`,
-            category: item.category.toUpperCase(),
-            subtopic: item.subtopic || 'Umum 2026',
-            stimulus: item.stimulus || '',
-            matrixData: item.matrixData || null,
-            question: item.question,
-            options: item.options,
-            explanation: item.explanation || 'Pembahasan tersedia setelah evaluasi.',
-            secretTrick: item.secretTrick || 'Analisis kata kunci sesuai kisi-kisi BKN 2026.'
-          };
-        });
-
-        if (replaceMode) {
-          questionBank = [...formatted];
-        } else {
-          questionBank = [...questionBank, ...formatted];
-        }
-        userAnswers = {};
-        doubtFlags = {};
-
-        localStorage.setItem('skd2026_bank', JSON.stringify(questionBank));
-        updateLobbyCounts();
-        document.getElementById('jsonInput').value = '';
-        closeJsonModal();
-        showToast(replaceMode
-          ? `Paket soal lama berhasil diganti dengan ${formatted.length} soal baru!`
-          : `Berhasil menambahkan ${formatted.length} soal baru ke bank soal!`);
-      } catch (err) {
-        showToast(`Gagal memuat JSON: ${err.message}`);
-      }
-    }
-
-    function resetDefaultBank() {
-      questionBank = [...DEFAULT_QUESTIONS];
-      userAnswers = {};
-      doubtFlags = {};
-      localStorage.setItem('skd2026_bank', JSON.stringify(questionBank));
-      updateLobbyCounts();
-      showToast('Bank soal dikembalikan ke 15 soal HOTS bawaan.');
-    }
-
-    function showToast(message) {
-      const box = document.getElementById('toastBox');
-      document.getElementById('toastMsg').textContent = message;
-      box.classList.remove('translate-y-20', 'opacity-0');
-      setTimeout(() => {
-        box.classList.add('translate-y-20', 'opacity-0');
-      }, 3200);
-    }
-
-    // =========================================================================
-    // 7. CUMULATIVE PERFORMANCE & STORED HISTORY REVIEW MODAL
-    // =========================================================================
-    function openHistoryModal() {
-      renderHistoryModalContent();
-      switchHistoryTab('SESSIONS');
-      document.getElementById('historyModal').classList.remove('hidden');
-    }
-
-    function closeHistoryModal() {
-      document.getElementById('historyModal').classList.add('hidden');
-    }
-
-    function switchHistoryTab(tab) {
-      const sesTab = document.getElementById('historySessionsTab');
-      const revTab = document.getElementById('historyReviewTab');
-      const btnSes = document.getElementById('tabBtnSessions');
-      const btnRev = document.getElementById('tabBtnReview');
-
-      if (tab === 'SESSIONS') {
-        sesTab.classList.remove('hidden');
-        revTab.classList.add('hidden');
-        btnSes.className = 'px-3.5 py-1.5 rounded-xl text-xs font-bold bg-blue-950 text-white cursor-pointer';
-        btnRev.className = 'px-3.5 py-1.5 rounded-xl text-xs font-bold bg-slate-100 text-slate-700 hover:bg-slate-200 cursor-pointer';
-      } else {
-        sesTab.classList.add('hidden');
-        revTab.classList.remove('hidden');
-        btnRev.className = 'px-3.5 py-1.5 rounded-xl text-xs font-bold bg-blue-950 text-white cursor-pointer';
-        btnSes.className = 'px-3.5 py-1.5 rounded-xl text-xs font-bold bg-slate-100 text-slate-700 hover:bg-slate-200 cursor-pointer';
-        renderStoredSessionReview(selectedHistoryIndex);
-      }
-    }
-
-    function renderHistoryModalContent() {
-      const twk = rpgStats.twk || { correct: 0, wrong: 0 };
-      const tiu = rpgStats.tiu || { correct: 0, wrong: 0 };
-      const tkp = rpgStats.tkp || { max: 0, sub: 0 };
-      const totalTwk = twk.correct + twk.wrong;
-      const totalTiu = tiu.correct + tiu.wrong;
-      const totalTkp = tkp.max + tkp.sub;
-
-      const twkAcc = totalTwk > 0 ? Math.round((twk.correct / totalTwk) * 100) : 0;
-      const tiuAcc = totalTiu > 0 ? Math.round((tiu.correct / totalTiu) * 100) : 0;
-      const tkpAcc = totalTkp > 0 ? Math.round((tkp.max / totalTkp) * 100) : 0;
-
-      document.getElementById('historySummaryGrid').innerHTML = `
-        <div class="p-3.5 rounded-2xl bg-amber-50 border border-amber-200">
-          <div class="text-[11px] font-bold text-amber-900 uppercase">Total Nilai Kumulatif</div>
-          <div class="text-2xl font-black text-slate-900 mt-1">${rpgStats.totalScore || 0} <span class="text-xs font-semibold text-slate-500">Poin</span></div>
-          <div class="text-[11px] text-amber-800 font-semibold mt-0.5">${rpgStats.xp || 0} XP • ${examHistory.length} Sesi Selesai</div>
-        </div>
-        <div class="p-3.5 rounded-2xl bg-red-50/70 border border-red-200">
-          <div class="text-[11px] font-bold text-red-900 uppercase">Performa TWK</div>
-          <div class="text-lg font-extrabold text-slate-900 mt-1">${twk.correct} Benar • ${twk.wrong} Salah</div>
-          <div class="text-[11px] text-red-700 font-semibold mt-0.5">Akurasi: ${twkAcc}% (${totalTwk} soal)</div>
-        </div>
-        <div class="p-3.5 rounded-2xl bg-indigo-50/70 border border-indigo-200">
-          <div class="text-[11px] font-bold text-indigo-900 uppercase">Performa TIU</div>
-          <div class="text-lg font-extrabold text-slate-900 mt-1">${tiu.correct} Benar • ${tiu.wrong} Salah</div>
-          <div class="text-[11px] text-indigo-700 font-semibold mt-0.5">Akurasi: ${tiuAcc}% (${totalTiu} soal)</div>
-        </div>
-        <div class="p-3.5 rounded-2xl bg-emerald-50/70 border border-emerald-200">
-          <div class="text-[11px] font-bold text-emerald-900 uppercase">Performa TKP</div>
-          <div class="text-lg font-extrabold text-slate-900 mt-1">${tkp.max} Poin 5 • ${tkp.sub} &lt;5</div>
-          <div class="text-[11px] text-emerald-700 font-semibold mt-0.5">Rasio Skor 5: ${tkpAcc}% (${totalTkp} soal)</div>
-        </div>
-      `;
-
-      document.getElementById('historySessionCountLabel').textContent = `${examHistory.length} Sesi Tersimpan`;
-      const listEl = document.getElementById('historySessionsTab');
-
-      if (examHistory.length === 0) {
-        listEl.innerHTML = `
-          <div class="p-8 text-center rounded-2xl bg-slate-50 border border-slate-200 text-slate-500 text-xs sm:text-sm">
-            Belum ada riwayat pengerjaan ujian. Selesaikan minimal 1 sesi latihan agar skor dan pembahasan tersimpan di sini!
-          </div>
-        `;
-        return;
-      }
-
-      listEl.innerHTML = examHistory.map((ses, idx) => {
-        const b = ses.subtestBreakdown || {};
-        return `
-          <div class="p-4 rounded-2xl border border-slate-200 bg-slate-50/70 hover:bg-white transition flex flex-col sm:flex-row sm:items-center justify-between gap-3">
-            <div class="space-y-1">
-              <div class="flex flex-wrap items-center gap-2">
-                <span class="px-2.5 py-0.5 rounded-lg bg-blue-950 text-white text-xs font-bold">Sesi #${examHistory.length - idx}</span>
-                <span class="text-xs font-semibold text-slate-500">${ses.timestamp}</span>
-                <span class="px-2 py-0.5 rounded-md text-[10px] font-extrabold ${ses.overallPass ? 'bg-emerald-100 text-emerald-800' : 'bg-rose-100 text-rose-800'}">
-                  ${ses.overallPass ? 'LULUS PG' : 'BELUM PG'} • Proyeksi ${ses.projectedTotal}/550
-                </span>
-              </div>
-              <div class="text-xs text-slate-700 font-medium flex flex-wrap gap-3 pt-1">
-                <span>Skor Sesi: <strong>${ses.totalScore}/${ses.maxSessionScore}</strong></span>
-                ${b.TWK?.count ? `<span>TWK: <strong>${b.TWK.correct}/${b.TWK.count} Benar</strong></span>` : ''}
-                ${b.TIU?.count ? `<span>TIU: <strong>${b.TIU.correct}/${b.TIU.count} Benar</strong></span>` : ''}
-                ${b.TKP?.count ? `<span>TKP: <strong>${b.TKP.maxCount}/${b.TKP.count} Skor 5</strong></span>` : ''}
-              </div>
-            </div>
-            <button onclick="viewStoredSession(${idx})" class="px-3.5 py-2 rounded-xl bg-blue-950 hover:bg-blue-900 text-white text-xs font-bold shrink-0 cursor-pointer">
-              📖 Buka Pembahasan
-            </button>
-          </div>
-        `;
-      }).join('');
-    }
-
-    function viewStoredSession(idx) {
-      selectedHistoryIndex = idx;
-      switchHistoryTab('REVIEW');
-    }
-
-    function renderStoredSessionReview(idx) {
-      const container = document.getElementById('historyReviewTab');
-      const ses = examHistory[idx];
-      if (!ses || !ses.questions) {
-        container.innerHTML = `<div class="p-6 text-center text-xs text-slate-500 bg-slate-50 rounded-xl">Pilih salah satu sesi dari tab Daftar Riwayat Sesi untuk melihat pembahasannya.</div>`;
-        return;
-      }
-
-      const headerInfo = `
-        <div class="p-3.5 rounded-xl bg-blue-50 border border-blue-200 flex flex-wrap items-center justify-between gap-2 text-xs">
-          <div>
-            <span class="font-extrabold text-blue-950">Arsip Sesi #${examHistory.length - idx}</span>
-            <span class="text-slate-600 ml-2">(${ses.timestamp})</span>
-          </div>
-          <span class="font-bold text-blue-900">Skor Sesi: ${ses.totalScore}/${ses.maxSessionScore} • Proyeksi SKD: ${ses.projectedTotal}/550</span>
-        </div>
-      `;
-
-      const cardsHtml = ses.questions.map((q, qIdx) => {
-        const chosenOpt = q.options.find(o => o.label === q.userAnswer);
-        const pts = chosenOpt ? chosenOpt.score : 0;
-        const bestOpt = q.options.reduce((a, b) => (a.score > b.score ? a : b));
-
-        const optsHtml = q.options.map(opt => {
-          const isUser = opt.label === q.userAnswer;
-          const isBest = opt.label === bestOpt.label;
-          let cls = 'border-slate-200 bg-white text-slate-700';
-          if (isBest) cls = 'border-emerald-500 bg-emerald-50/70 text-emerald-950 font-medium';
-          else if (isUser) cls = 'border-rose-400 bg-rose-50/70 text-rose-950';
-
-          return `
-            <div class="p-2 rounded-lg border text-xs flex items-start gap-2 ${cls}">
-              <span class="font-extrabold">${opt.label}.</span>
-              <span class="flex-1">${opt.text}</span>
-              ${isUser ? '<span class="text-[10px] font-bold px-1.5 py-0.5 rounded bg-slate-800 text-white">Jawabanmu</span>' : ''}
-              ${q.category === 'TKP' ? `<span class="text-[10px] font-bold px-1.5 py-0.5 rounded bg-slate-100 text-slate-700">Skor ${opt.score}</span>` : (isBest ? '<span class="text-[10px] font-bold px-1.5 py-0.5 rounded bg-emerald-200 text-emerald-900">Kunci</span>' : '')}
-            </div>
-          `;
-        }).join('');
-
-        return `
-          <div class="p-4 rounded-2xl border border-slate-200 bg-slate-50/50 space-y-2.5">
-            <div class="flex items-center justify-between gap-2">
-              <span class="text-xs font-extrabold text-blue-950">No. ${qIdx + 1} • ${q.category} (${q.subtopic})</span>
-              <span class="px-2 py-0.5 rounded-md text-[11px] font-bold ${pts === 5 ? 'bg-emerald-100 text-emerald-800' : 'bg-rose-100 text-rose-800'}">
-                +${pts} Poin
-              </span>
-            </div>
-            ${q.stimulus ? `<div class="p-2.5 rounded-lg bg-white border-l-4 border-slate-400 text-xs text-slate-600 whitespace-pre-line">${q.stimulus}</div>` : ''}
-            <p class="text-xs sm:text-sm font-semibold text-slate-900 whitespace-pre-line">${q.question}</p>
-            <div class="space-y-1">${optsHtml}</div>
-            <div class="grid grid-cols-1 md:grid-cols-2 gap-2.5 pt-1 text-xs">
-              <div class="p-3 rounded-xl bg-white border border-slate-200">
-                <div class="font-bold text-slate-900 mb-1">📘 Pembahasan:</div>
-                <p class="text-slate-600 whitespace-pre-line">${q.explanation}</p>
-              </div>
-              <div class="p-3 rounded-xl bg-amber-50 border border-amber-300">
-                <div class="font-bold text-amber-950 mb-1">⚡ Trik Rahasia:</div>
-                <p class="text-amber-900 whitespace-pre-line">${q.secretTrick}</p>
-              </div>
-            </div>
-          </div>
-        `;
-      }).join('');
-
-      container.innerHTML = headerInfo + cardsHtml;
-    }
-
-    function clearHistoryData() {
-      examHistory = [];
-      rpgStats.totalScore = 0;
-      rpgStats.twk = { correct: 0, wrong: 0 };
-      rpgStats.tiu = { correct: 0, wrong: 0 };
-      rpgStats.tkp = { max: 0, sub: 0 };
-      localStorage.setItem('skd2026_history', JSON.stringify(examHistory));
-      localStorage.setItem('skd2026_rpg', JSON.stringify(rpgStats));
-      updateRpgHeader();
-      renderHistoryModalContent();
-      showToast('Seluruh riwayat pengerjaan dan statistik kumulatif berhasil direset.');
-    }
-
-    // Boot app on load
-    window.onload = initApp;
-  </script>
-</body>
-</html>
+        badge.className = 'inline-flex items-center gap-1.5 px-2.5 py-1 rounded-lg border font-mono text-xs font-extrabold bg-rose-5
