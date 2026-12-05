@@ -1,19 +1,15 @@
 /* =========================================================
-   JS/AI-SERVICE.JS — AUTO-DISCOVER MODEL + FALLBACK ANTI-404
+   JS/AI-SERVICE.JS — MESIN GEMINI 3.5 FLASH-LITE (FIXED 405)
    ========================================================= */
 
 window.SKDAI = (function () {
-  const DISCOVERED_CACHE_KEY = 'skd2026_discovered_models_v1';
+  const DISCOVERED_CACHE_KEY = 'skd2026_discovered_models_v2';
 
   const PREFERRED_ORDER = [
     'gemini-3.5-flash-lite',
     'gemini-3.5-flash',
     'gemini-2.5-flash-lite',
-    'gemini-2.5-flash',
-    'gemini-2.0-flash-lite',
-    'gemini-2.0-flash',
-    'gemini-1.5-flash-8b',
-    'gemini-1.5-flash'
+    'gemini-2.5-flash'
   ];
 
   function getApiKey() {
@@ -28,13 +24,13 @@ window.SKDAI = (function () {
     const lower = name.toLowerCase();
     const idx = PREFERRED_ORDER.findIndex(p => lower === p || lower.startsWith(p + '-'));
     if (idx !== -1) return idx;
-    if (lower.includes('flash-lite')) return 20;
-    if (lower.includes('flash')) return 30;
-    if (lower.includes('gemini')) return 50;
+    if (lower.includes('3.5-flash-lite')) return 0;
+    if (lower.includes('3.5-flash')) return 1;
+    if (lower.includes('flash-lite')) return 2;
+    if (lower.includes('flash')) return 3;
     return 99;
   }
 
-  // Ambil daftar model aktif asli dari Google AI untuk API Key ini
   async function discoverAvailableModels(apiKey, forceRefresh = false) {
     if (!forceRefresh) {
       try {
@@ -69,7 +65,14 @@ window.SKDAI = (function () {
           const methods = m.supportedGenerationMethods || [];
           const name = normalizeModelName(m.name).toLowerCase();
           const hasGenerate = methods.length === 0 || methods.includes('generateContent');
-          return hasGenerate && name.includes('gemini') && !name.includes('embedding') && !name.includes('imagen') && !name.includes('veo');
+          return (
+            hasGenerate &&
+            name.includes('gemini') &&
+            !name.includes('embedding') &&
+            !name.includes('imagen') &&
+            !name.includes('veo') &&
+            !name.includes('2.5-pro')
+          );
         })
         .map(m => normalizeModelName(m.name))
         .sort((a, b) => scoreModelCandidate(a) - scoreModelCandidate(b));
@@ -97,24 +100,29 @@ window.SKDAI = (function () {
     if (apiKey && typeof navigator !== 'undefined' && navigator.onLine !== false) {
       try {
         available = await discoverAvailableModels(apiKey, false);
-      } catch (e) {
-        // Jika gagal list models, pakai urutan preferensi bawaan
-      }
+      } catch (e) {}
     }
 
-    // Jika model yang dipilih user ada di daftar tersedia, taruh paling depan
     const queue = [];
-    if (selected && (available.length === 0 || available.includes(selected))) {
-      queue.push(selected);
-    }
-    available.forEach(m => {
-      if (!queue.includes(m)) queue.push(m);
-    });
-    PREFERRED_ORDER.forEach(m => {
-      if (!queue.includes(m)) queue.push(m);
-    });
 
-    return queue.slice(0, 5);
+    // Jika daftar model aktif sudah terdeteksi, prioritaskan model terpilih jika ada di daftar, lalu daftar aktif
+    if (available.length > 0) {
+      if (selected && available.includes(selected)) {
+        queue.push(selected);
+      }
+      available.forEach(m => {
+        if (!queue.includes(m)) queue.push(m);
+      });
+    } else {
+      if (selected && selected !== 'gemini-2.5-pro') {
+        queue.push(selected);
+      }
+      PREFERRED_ORDER.forEach(m => {
+        if (!queue.includes(m)) queue.push(m);
+      });
+    }
+
+    return queue.slice(0, 4);
   }
 
   function stripMarkdownFences(rawText) {
@@ -166,18 +174,16 @@ window.SKDAI = (function () {
     }
 
     let discovered = [];
-    let discoverErr = null;
     try {
       discovered = await discoverAvailableModels(apiKey, false);
     } catch (e) {
-      discoverErr = e;
       if (e && e.message && (e.message.includes('API_KEY_INVALID') || e.message.includes('400') || e.message.includes('403'))) {
         throw e;
       }
     }
 
     const models = await getModelQueue();
-    let lastError = discoverErr;
+    const errorsByModel = [];
 
     for (let i = 0; i < models.length; i++) {
       const model = models[i];
@@ -200,7 +206,7 @@ window.SKDAI = (function () {
         if (!res.ok) {
           const errBody = await res.json().catch(() => ({}));
           const rawMsg = errBody?.error?.message || `HTTP ${res.status}`;
-          lastError = new Error(`[${model} • HTTP ${res.status}] ${rawMsg}`);
+          errorsByModel.push(`[${model} • HTTP ${res.status}] ${rawMsg}`);
 
           if (isAuthError(res.status, rawMsg)) {
             throw new Error('API Key Gemini tidak valid atau belum aktif. Cek kembali di menu AI & Paket.');
@@ -211,12 +217,11 @@ window.SKDAI = (function () {
         const data = await res.json();
         const rawText = data?.candidates?.[0]?.content?.parts?.[0]?.text;
         if (!rawText) {
-          lastError = new Error(`[${model}] Respons AI kosong.`);
+          errorsByModel.push(`[${model}] Respons AI kosong.`);
           continue;
         }
 
         const parsed = extractJsonPayload(rawText);
-        // Sinkronkan label model aktif di UI jika memakai model hasil auto-detect
         if (window.SKDData && window.SKDData.getModel() !== model) {
           window.SKDData.saveModel(model);
         }
@@ -226,17 +231,15 @@ window.SKDAI = (function () {
         if (err && err.message && err.message.includes('API Key Gemini tidak valid')) {
           throw err;
         }
-        lastError = err && err.name === 'AbortError'
-          ? new Error(`[${model}] Waktu habis (${Math.round(timeoutMs / 1000)}d). Coba lagi.`)
-          : err;
+        const msg = err && err.name === 'AbortError'
+          ? `[${model}] Waktu habis (${Math.round(timeoutMs / 1000)}d)`
+          : `[${model}] ${(err && err.message) || 'Gagal request'}`;
+        errorsByModel.push(msg);
       }
     }
 
-    const hint = discovered.length > 0
-      ? ` (Model aktif terdeteksi: ${discovered.slice(0, 3).join(', ')})`
-      : ' (Cek apakah API Key berasal dari Google AI Studio & proyek sudah aktif)';
-
-    throw new Error((lastError ? lastError.message : 'Gagal terhubung ke Gemini AI') + hint);
+    const activeList = discovered.length > 0 ? ` | Model aktif: ${discovered.join(', ')}` : '';
+    throw new Error((errorsByModel.join(' -> ') || 'Gagal terhubung ke Gemini AI') + activeList);
   }
 
   function normalizeQuestionList(rawArray, idPrefix = 'ai') {
