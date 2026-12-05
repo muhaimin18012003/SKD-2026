@@ -1,0 +1,21 @@
+{
+    "name": "CAT SKD CPNS 2026 — Karier ASN RPG",
+    "short_name": "CAT SKD 2026",
+    "description": "Simulasi CAT SKD CPNS 2026 HOTS dengan Mode Latihan, Mode Ujian, Papan Pena, Grafik Tren, dan dukungan Full Offline.",
+    "start_url": "./index.html",
+    "scope": "./",
+    "display": "standalone",
+    "orientation": "any",
+    "background_color": "#0f1b3d",
+    "theme_color": "#0f1b3d",
+    "lang": "id-ID",
+    "categories": ["education", "productivity"],
+    "icons": [
+      {
+        "src": "./icon.svg",
+        "sizes": "any",
+        "type": "image/svg+xml",
+        "purpose": "any maskable"
+      }
+    ]
+  }
