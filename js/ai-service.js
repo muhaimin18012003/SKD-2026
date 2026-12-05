@@ -1,9 +1,11 @@
 /* =========================================================
-   JS/AI-SERVICE.JS — MULTI-FORMAT REQUEST ANTI-HTTP 405
+   JS/AI-SERVICE.JS — MESIN GEMINI 3.5 FLASH-LITE (CLEAN URL)
    ========================================================= */
 
 window.SKDAI = (function () {
-  const DISCOVERED_CACHE_KEY = 'skd2026_discovered_models_v3';
+  const DISCOVERED_CACHE_KEY = 'skd2026_discovered_models_v4';
+  // Dirakit terpisah agar tidak pernah rusak jadi format link [url] saat copy-paste
+  const API_BASE = ['https:', '', 'generativelanguage.googleapis.com', 'v1beta'].join('/');
 
   const PREFERRED_ORDER = [
     'gemini-3.5-flash-lite',
@@ -45,10 +47,9 @@ window.SKDAI = (function () {
     const timer = setTimeout(() => controller.abort(), 12000);
 
     try {
-      const res = await fetch(
-        `https://generativelanguage.googleapis.com/v1beta/models?key=${encodeURIComponent(apiKey)}`,
-        { signal: controller.signal }
-      );
+      const res = await fetch(`${API_BASE}/models?key=${encodeURIComponent(apiKey)}`, {
+        signal: controller.signal
+      });
       clearTimeout(timer);
 
       if (!res.ok) {
@@ -69,8 +70,11 @@ window.SKDAI = (function () {
             name.includes('gemini') &&
             !name.includes('embedding') &&
             !name.includes('imagen') &&
+            !name.includes('image') &&
+            !name.includes('tts') &&
+            !name.includes('transcribe') &&
             !name.includes('veo') &&
-            !name.includes('2.5-pro')
+            !name.includes('robotics')
           );
         })
         .map(m => normalizeModelName(m.name))
@@ -111,13 +115,13 @@ window.SKDAI = (function () {
         if (!queue.includes(m)) queue.push(m);
       });
     } else {
-      if (selected && selected !== 'gemini-2.5-pro') queue.push(selected);
+      if (selected) queue.push(selected);
       PREFERRED_ORDER.forEach(m => {
         if (!queue.includes(m)) queue.push(m);
       });
     }
 
-    return queue.slice(0, 3);
+    return queue.slice(0, 4);
   }
 
   function stripMarkdownFences(rawText) {
@@ -147,56 +151,18 @@ window.SKDAI = (function () {
     }
   }
 
-  function extractTextFromResponse(data) {
-    // Format Gemini generateContent
-    const geminiText = data?.candidates?.[0]?.content?.parts
-      ?.map(p => p.text || '')
-      .join('')
-      .trim();
-    if (geminiText) return geminiText;
-
-    // Format OpenAI chat/completions
-    const openaiText = data?.choices?.[0]?.message?.content;
-    if (typeof openaiText === 'string' && openaiText.trim()) return openaiText.trim();
-
-    return '';
+  function isAuthError(status, message) {
+    const msg = String(message || '').toLowerCase();
+    return (
+      status === 401 ||
+      status === 403 ||
+      msg.includes('api key not valid') ||
+      msg.includes('api_key_invalid') ||
+      msg.includes('permission_denied')
+    );
   }
 
-  async function trySingleAttempt(url, headers, bodyObj, timeoutMs) {
-    const controller = new AbortController();
-    const timer = setTimeout(() => controller.abort(), timeoutMs);
-    try {
-      const res = await fetch(url, {
-        method: 'POST',
-        headers,
-        signal: controller.signal,
-        body: JSON.stringify(bodyObj)
-      });
-      clearTimeout(timer);
-
-      if (!res.ok) {
-        const errBody = await res.json().catch(() => ({}));
-        const msg = errBody?.error?.message || errBody?.message || '';
-        return { ok: false, status: res.status, message: msg };
-      }
-
-      const json = await res.json();
-      const text = extractTextFromResponse(json);
-      if (!text) {
-        return { ok: false, status: 204, message: 'Respons kosong' };
-      }
-      return { ok: true, text };
-    } catch (err) {
-      clearTimeout(timer);
-      return {
-        ok: false,
-        status: 0,
-        message: err && err.name === 'AbortError' ? 'Timeout' : ((err && err.message) || 'Network error')
-      };
-    }
-  }
-
-  async function callGeminiJson(promptText, temperature = 0.75, timeoutMs = 30000) {
+  async function callGeminiJson(promptText, temperature = 0.75, timeoutMs = 35000) {
     if (typeof navigator !== 'undefined' && navigator.onLine === false) {
       throw new Error('Perangkat sedang Offline. Hubungkan internet untuk memakai fitur AI.');
     }
@@ -207,88 +173,71 @@ window.SKDAI = (function () {
     }
 
     const models = await getModelQueue();
-    const geminiBodyWithJson = {
+    const payload = {
       contents: [{ parts: [{ text: promptText }] }],
       generationConfig: {
         temperature,
         responseMimeType: 'application/json'
       }
     };
-    const geminiBodyPlain = {
-      contents: [{ parts: [{ text: promptText }] }],
-      generationConfig: { temperature }
-    };
-    const openaiBody = {
-      model: models[0] || 'gemini-3.5-flash-lite',
-      messages: [{ role: 'user', content: promptText }],
-      temperature
-    };
 
-    let lastStatus = 0;
-    let lastMsg = '';
+    let lastError = null;
 
     for (let i = 0; i < models.length; i++) {
       const model = models[i];
-      const baseGeminiUrl = `[https://generativelanguage.googleapis.com/v1beta/models/$](https://generativelanguage.googleapis.com/v1beta/models/$){encodeURIComponent(model)}:generateContent`;
+      const url = `${API_BASE}/models/${encodeURIComponent(model)}:generateContent?key=${encodeURIComponent(apiKey)}`;
 
-      // Percobaan 1A: ?key=... dengan JSON mime
-      let attempt = await trySingleAttempt(
-        `${baseGeminiUrl}?key=${encodeURIComponent(apiKey)}`,
-        { 'Content-Type': 'application/json' },
-        geminiBodyWithJson,
-        timeoutMs
-      );
+      const controller = new AbortController();
+      const timer = setTimeout(() => controller.abort(), timeoutMs);
 
-      // Percobaan 1B: jika 400/405/415, coba tanpa responseMimeType
-      if (!attempt.ok && [400, 405, 415].includes(attempt.status)) {
-        attempt = await trySingleAttempt(
-          `${baseGeminiUrl}?key=${encodeURIComponent(apiKey)}`,
-          { 'Content-Type': 'application/json' },
-          geminiBodyPlain,
-          timeoutMs
-        );
-      }
+      try {
+        const res = await fetch(url, {
+          method: 'POST',
+          headers: { 'Content-Type': 'application/json' },
+          signal: controller.signal,
+          body: JSON.stringify(payload)
+        });
+        clearTimeout(timer);
 
-      // Percobaan 1C: jika masih 405/401/403, coba header x-goog-api-key
-      if (!attempt.ok && [401, 403, 405].includes(attempt.status)) {
-        attempt = await trySingleAttempt(
-          baseGeminiUrl,
-          { 'Content-Type': 'application/json', 'x-goog-api-key': apiKey },
-          geminiBodyPlain,
-          timeoutMs
-        );
-      }
+        if (!res.ok) {
+          const errBody = await res.json().catch(() => ({}));
+          const rawMsg = errBody?.error?.message || `HTTP ${res.status}`;
+          lastError = new Error(`[${model} • HTTP ${res.status}] ${rawMsg}`);
 
-      if (attempt.ok) {
-        const parsed = extractJsonPayload(attempt.text);
+          if (isAuthError(res.status, rawMsg)) {
+            throw new Error('API Key Gemini tidak valid atau belum aktif. Cek kembali di menu AI & Paket.');
+          }
+          continue;
+        }
+
+        const data = await res.json();
+        const rawText = data?.candidates?.[0]?.content?.parts
+          ?.map(p => p.text || '')
+          .join('')
+          .trim();
+
+        if (!rawText) {
+          lastError = new Error(`[${model}] Respons AI kosong.`);
+          continue;
+        }
+
+        const parsed = extractJsonPayload(rawText);
         if (window.SKDData && window.SKDData.getModel() !== model) {
           window.SKDData.saveModel(model);
         }
         return { data: parsed, modelUsed: model };
+      } catch (err) {
+        clearTimeout(timer);
+        if (err && err.message && err.message.includes('API Key Gemini tidak valid')) {
+          throw err;
+        }
+        lastError = err && err.name === 'AbortError'
+          ? new Error(`[${model}] Waktu habis (${Math.round(timeoutMs / 1000)}d). Coba lagi.`)
+          : err;
       }
-
-      lastStatus = attempt.status;
-      lastMsg = attempt.message;
     }
 
-    // Percobaan 2: endpoint OpenAI chat/completions sebagai jalur alternatif terakhir
-    const openaiAttempt = await trySingleAttempt(
-      '[https://generativelanguage.googleapis.com/v1beta/openai/chat/completions](https://generativelanguage.googleapis.com/v1beta/openai/chat/completions)',
-      {
-        'Content-Type': 'application/json',
-        'Authorization': `Bearer ${apiKey}`
-      },
-      { ...openaiBody, model: models[0] || 'gemini-3.5-flash-lite' },
-      timeoutMs
-    );
-
-    if (openaiAttempt.ok) {
-      const parsed = extractJsonPayload(openaiAttempt.text);
-      return { data: parsed, modelUsed: models[0] || 'gemini-3.5-flash-lite' };
-    }
-
-    const detail = lastMsg ? ` (${lastMsg})` : '';
-    throw new Error(`HTTP ${lastStatus || openaiAttempt.status || 'ERR'}${detail} pada model ${models.join(', ')}`);
+    throw lastError || new Error('Gagal terhubung ke Gemini AI.');
   }
 
   function normalizeQuestionList(rawArray, idPrefix = 'ai') {
@@ -356,7 +305,7 @@ window.SKDAI = (function () {
       'Balas HANYA JSON Array valid tanpa teks tambahan:\n' +
       '[{"category":"TWK","subtopic":"...","stimulus":"","question":"...","options":[{"label":"A","text":"...","score":0}],"explanation":"...","secretTrick":"..."}]';
 
-    const res = await callGeminiJson(promptText, 0.85, 35000);
+    const res = await callGeminiJson(promptText, 0.85, 38000);
     const normalized = normalizeQuestionList(res.data, 'ai');
 
     const twk = normalized.filter(q => q.category === 'TWK').slice(0, 5);
@@ -384,7 +333,7 @@ window.SKDAI = (function () {
       'Balas HANYA JSON valid: {"formula":"..."}';
 
     try {
-      const res = await callGeminiJson(promptText, 0.35, 15000);
+      const res = await callGeminiJson(promptText, 0.35, 16000);
       if (res?.data && typeof res.data.formula === 'string' && res.data.formula.trim()) {
         return { text: res.data.formula.trim(), modelUsed: res.modelUsed };
       }
@@ -404,7 +353,7 @@ window.SKDAI = (function () {
       'Balas HANYA JSON valid: {"clue":"..."}';
 
     try {
-      const res = await callGeminiJson(promptText, 0.35, 15000);
+      const res = await callGeminiJson(promptText, 0.35, 16000);
       if (res?.data && typeof res.data.clue === 'string' && res.data.clue.trim()) {
         return { text: res.data.clue.trim(), modelUsed: res.modelUsed };
       }
@@ -429,7 +378,7 @@ window.SKDAI = (function () {
       `Pertanyaan Peserta: "${String(userQuestion || '').trim()}"\n\n` +
       'Balas HANYA JSON valid: {"answer":"..."}';
 
-    const res = await callGeminiJson(promptText, 0.45, 20000);
+    const res = await callGeminiJson(promptText, 0.45, 22000);
 
     if (res?.data && typeof res.data.answer === 'string' && res.data.answer.trim()) {
       return { text: res.data.answer.trim(), modelUsed: res.modelUsed };
