@@ -542,6 +542,25 @@
           </div>
         </div>
 
+        <!-- Cloud Sync & Login Google (Firebase) -->
+      <div class="panel-tint panel-blue">
+        <div class="panel-row wrap-row">
+          <strong>☁️ Cloud Sync Lintas HP &amp; PC (Google)</strong>
+          <span id="cloudSyncStatusBadge" class="tag tag-soft">Belum Login</span>
+        </div>
+        <p id="cloudAccountDesc" class="small-note">
+          Login dengan akun Google untuk menyinkronkan XP, pangkat, riwayat, grafik tren &amp; bank soal otomatis antara HP dan PC.
+        </p>
+        <div id="cloudSignedOutRow" class="btn-row">
+          <button type="button" id="btnGoogleSignIn" class="btn-primary">🔐 Login dengan Google</button>
+        </div>
+        <div id="cloudSignedInRow" class="btn-row hidden">
+          <button type="button" id="btnCloudPull" class="btn-outline">⬇ Tarik dari Cloud</button>
+          <button type="button" id="btnCloudPush" class="btn-amber">⬆ Simpan ke Cloud</button>
+          <button type="button" id="btnGoogleSignOut" class="btn-outline-danger">Keluar</button>
+        </div>
+      </div>
+
         <!-- Backup & Restore Progress -->
         <div class="panel-tint panel-emerald">
           <div class="panel-row">
@@ -625,6 +644,8 @@
   <script src="js/data.js"></script>
   <script src="js/ai-service.js"></script>
   <script src="js/helper.js"></script>
+  <script src="js/cloud-sync.js"></script>
   <script src="js/app.js"></script>
+  
 </body>
 </html>
