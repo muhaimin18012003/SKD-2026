@@ -86,6 +86,7 @@
       updateApiKeyStatusUI();
       renderResumeBanner();
       initPwaAndOfflineSupport();
+      initCloudSyncUI();
   
       bindEvents();
     }
