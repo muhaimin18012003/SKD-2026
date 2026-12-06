@@ -1,5 +1,5 @@
 /* =========================================================
-   JS/CLOUD-SYNC.JS — LOGIN GOOGLE & FIRESTORE SYNC (FIREBASE)
+   JS/CLOUD-SYNC.JS — LOGIN GOOGLE & FIRESTORE SYNC (SAFE)
    ========================================================= */
 
 window.SKDCloud = (function () {
@@ -13,6 +13,7 @@ window.SKDCloud = (function () {
   };
 
   const SDK_BASE = 'https://www.gstatic.com/firebasejs/10.14.1';
+  const LOCAL_STAMP_KEY = 'skd2026_local_updated_at';
 
   let sdkReadyPromise = null;
   let authInstance = null;
@@ -33,8 +34,28 @@ window.SKDCloud = (function () {
     );
   }
 
-  // Firestore tidak mendukung nested array (array di dalam array).
-  // Ubah array bersarang menjadi JSON string agar aman disimpan di Firestore.
+  function getLocalUpdatedAt() {
+    try {
+      return Number(localStorage.getItem(LOCAL_STAMP_KEY) || 0) || 0;
+    } catch (e) {
+      return 0;
+    }
+  }
+
+  function touchLocalUpdatedAt(ts = Date.now()) {
+    try {
+      localStorage.setItem(LOCAL_STAMP_KEY, String(ts));
+    } catch (e) {}
+  }
+
+  function hasMeaningfulLocalProgress(backup) {
+    if (!backup || typeof backup !== 'object') return false;
+    const xp = Number(backup.rpgStats?.xp || 0);
+    const historyLen = Array.isArray(backup.examHistory) ? backup.examHistory.length : 0;
+    const bankLen = Array.isArray(backup.questionBank) ? backup.questionBank.length : 0;
+    return xp > 0 || historyLen > 0 || bankLen > 15;
+  }
+
   function sanitizeForFirestore(value) {
     if (value === null || value === undefined) return value;
     if (typeof value === 'boolean' || typeof value === 'number' || typeof value === 'string') {
@@ -150,7 +171,6 @@ window.SKDCloud = (function () {
       const cred = await sdkFns.signInWithPopup(authInstance, provider);
       currentUser = cred.user;
       notifyAuthListeners();
-      await pullFromCloud({ silent: true });
       return getUserSummary();
     } catch (err) {
       const code = err && err.code ? String(err.code) : '';
@@ -184,19 +204,23 @@ window.SKDCloud = (function () {
     notifyAuthListeners();
 
     try {
-      const backup = sanitizeForFirestore(window.SKDData.buildBackupPayload());
+      const rawBackup = window.SKDData.buildBackupPayload();
+      const nowTs = Date.now();
+      touchLocalUpdatedAt(nowTs);
+
+      const backup = sanitizeForFirestore(rawBackup);
       const docRef = sdkFns.doc(dbInstance, 'users', currentUser.uid);
       await sdkFns.setDoc(
         docRef,
         {
           email: currentUser.email || '',
           displayName: currentUser.displayName || '',
-          updatedAt: Date.now(),
+          updatedAt: nowTs,
           payload: backup
         },
         { merge: true }
       );
-      lastSyncAt = Date.now();
+      lastSyncAt = nowTs;
       return true;
     } finally {
       isSyncing = false;
@@ -206,6 +230,8 @@ window.SKDCloud = (function () {
 
   async function pullFromCloud(options = {}) {
     const silent = Boolean(options.silent);
+    const force = Boolean(options.force);
+
     if (!isConfigured()) {
       if (!silent) throw new Error('FIREBASE_CONFIG belum diisi di js/cloud-sync.js.');
       return false;
@@ -232,12 +258,24 @@ window.SKDCloud = (function () {
 
       const data = snap.data() || {};
       const cloudPayload = data.payload;
-      if (cloudPayload && typeof cloudPayload === 'object') {
-        window.SKDData.restoreFromBackupJson(JSON.stringify(cloudPayload));
-        lastSyncAt = data.updatedAt || Date.now();
-        return 'pulled';
+      const cloudUpdatedAt = Number(data.updatedAt || 0) || 0;
+      const localUpdatedAt = getLocalUpdatedAt();
+      const currentLocalBackup = window.SKDData.buildBackupPayload();
+
+      if (!cloudPayload || typeof cloudPayload !== 'object') {
+        return false;
       }
-      return false;
+
+      // Jika tidak dipaksa (force), jangan timpa progres lokal yang lebih baru
+      if (!force && hasMeaningfulLocalProgress(currentLocalBackup) && localUpdatedAt > cloudUpdatedAt) {
+        await pushToCloudInternal();
+        return 'pushed-local-newer';
+      }
+
+      window.SKDData.restoreFromBackupJson(JSON.stringify(cloudPayload));
+      touchLocalUpdatedAt(cloudUpdatedAt || Date.now());
+      lastSyncAt = cloudUpdatedAt || Date.now();
+      return 'pulled';
     } finally {
       isSyncing = false;
       notifyAuthListeners();
@@ -246,18 +284,23 @@ window.SKDCloud = (function () {
 
   async function pushToCloudInternal() {
     if (!currentUser || !window.SKDData) return;
-    const backup = sanitizeForFirestore(window.SKDData.buildBackupPayload());
+    const rawBackup = window.SKDData.buildBackupPayload();
+    const nowTs = Date.now();
+    touchLocalUpdatedAt(nowTs);
+
+    const backup = sanitizeForFirestore(rawBackup);
     const docRef = sdkFns.doc(dbInstance, 'users', currentUser.uid);
     await sdkFns.setDoc(docRef, {
       email: currentUser.email || '',
       displayName: currentUser.displayName || '',
-      updatedAt: Date.now(),
+      updatedAt: nowTs,
       payload: backup
     });
-    lastSyncAt = Date.now();
+    lastSyncAt = nowTs;
   }
 
   function scheduleSync(delayMs = 1500) {
+    touchLocalUpdatedAt(Date.now());
     if (!isConfigured() || !currentUser) return;
     if (syncTimer) clearTimeout(syncTimer);
     syncTimer = setTimeout(() => {
