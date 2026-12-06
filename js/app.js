@@ -886,6 +886,7 @@
         }))
       };
       examHistory = Data.addHistorySession(snapshot);
+      if (Cloud) Cloud.scheduleSync(1500);
   
       updateRpgHeader();
       updateLobbyCounts();
@@ -1389,6 +1390,7 @@
         if (mode === 'append') {
           const merged = Data.appendToQuestionBank(res.questions);
           questionBank = merged.bank;
+          if (Cloud) Cloud.scheduleSync(1500);
           showToast(
             `+${merged.addedCount} soal ditambahkan (${res.modelUsed})! Total bank sekarang: ${merged.totalCount} soal.`
           );
@@ -1396,6 +1398,7 @@
           questionBank = res.questions;
           Data.saveQuestionBank(questionBank);
           Data.clearActiveSession();
+          if (Cloud) Cloud.scheduleSync(1500);
           showToast(
             `Paket diganti (${res.modelUsed})! ${questionBank.length} soal baru (${res.counts.twk} TWK, ${res.counts.tiu} TIU, ${res.counts.tkp} TKP).`
           );
