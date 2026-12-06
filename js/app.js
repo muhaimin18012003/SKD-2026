@@ -12,6 +12,7 @@
     const Data = window.SKDData;
     const AI = window.SKDAI;
     const Helper = window.SKDHelper;
+    const Cloud = window.SKDCloud;
   
     // =========================================================
     // APPLICATION STATE
