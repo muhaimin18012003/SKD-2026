@@ -1684,6 +1684,138 @@
         });
       }
     }
+
+  // =========================================================
+  // CLOUD SYNC UI & HANDLERS (FIREBASE GOOGLE AUTH)
+  // =========================================================
+  function reloadAllLocalState() {
+    questionBank = Data.getQuestionBank();
+    rpgStats = Data.getRpgStats();
+    examHistory = Data.getHistory();
+    mistakesBank = Data.getMistakes();
+    prefs = Data.getPrefs();
+
+    applyTheme(prefs.theme);
+    applyFontScale(prefs.fontScale);
+    applyLobbyPrefsUI();
+    updateRpgHeader();
+    updateLobbyCounts();
+    renderResumeBanner();
+  }
+
+  function initCloudSyncUI() {
+    if (!Cloud) return;
+
+    const badge = document.getElementById('cloudSyncStatusBadge');
+    const desc = document.getElementById('cloudAccountDesc');
+    const outRow = document.getElementById('cloudSignedOutRow');
+    const inRow = document.getElementById('cloudSignedInRow');
+
+    Cloud.onAuthChange(state => {
+      if (!badge || !desc || !outRow || !inRow) return;
+
+      if (!state.configured) {
+        badge.textContent = 'Config Belum Diisi';
+        badge.className = 'tag tag-amber';
+        desc.textContent = 'Isi FIREBASE_CONFIG di js/cloud-sync.js untuk mengaktifkan Login Google & Cloud Sync.';
+        outRow.classList.remove('hidden');
+        inRow.classList.add('hidden');
+        return;
+      }
+
+      if (state.signedIn) {
+        const timeStr = state.lastSyncAt
+          ? new Date(state.lastSyncAt).toLocaleTimeString('id-ID', { hour: '2-digit', minute: '2-digit' })
+          : 'Aktif';
+        badge.textContent = state.syncing ? '⏳ Menyinkronkan...' : `✓ Tersinkron (${timeStr})`;
+        badge.className = 'tag tag-ok';
+        desc.innerHTML = `Login sebagai <strong>${esc(state.name)}</strong> (${esc(state.email)}). Progres otomatis tersimpan ke cloud setiap selesai sesi.`;
+        outRow.classList.add('hidden');
+        inRow.classList.remove('hidden');
+      } else {
+        badge.textContent = 'Belum Login';
+        badge.className = 'tag tag-soft';
+        desc.textContent = 'Login dengan akun Google untuk menyinkronkan XP, pangkat, riwayat, grafik tren & bank soal otomatis antara HP dan PC.';
+        outRow.classList.remove('hidden');
+        inRow.classList.add('hidden');
+      }
+    });
+
+    if (Cloud.isConfigured() && navigator.onLine !== false) {
+      Cloud.ensureFirebase()
+        .then(() => Cloud.pullFromCloud({ silent: true }))
+        .then(res => {
+          if (res === 'pulled') {
+            reloadAllLocalState();
+          }
+        })
+        .catch(() => {});
+    }
+
+    const btnIn = document.getElementById('btnGoogleSignIn');
+    const btnOut = document.getElementById('btnGoogleSignOut');
+    const btnPull = document.getElementById('btnCloudPull');
+    const btnPush = document.getElementById('btnCloudPush');
+
+    if (btnIn) {
+      btnIn.addEventListener('click', async () => {
+        try {
+          btnIn.disabled = true;
+          btnIn.textContent = '⏳ Menghubungkan Google...';
+          const user = await Cloud.signInGoogle();
+          if (user) {
+            reloadAllLocalState();
+            showToast(`☁️ Login berhasil (${user.email})! Progres sudah disinkronkan.`);
+          }
+        } catch (err) {
+          showToast(`Gagal Login Google: ${err.message}`);
+        } finally {
+          btnIn.disabled = false;
+          btnIn.textContent = '🔐 Login dengan Google';
+        }
+      });
+    }
+
+    if (btnPull) {
+      btnPull.addEventListener('click', async () => {
+        try {
+          btnPull.disabled = true;
+          const res = await Cloud.pullFromCloud({ silent: false });
+          reloadAllLocalState();
+          showToast(
+            res === 'pulled'
+              ? '⬇ Progres terbaru dari Cloud berhasil dimuat ke perangkat ini!'
+              : '☁️ Data lokal saat ini diunggah ke Cloud.'
+          );
+        } catch (err) {
+          showToast(`Gagal tarik data Cloud: ${err.message}`);
+        } finally {
+          btnPull.disabled = false;
+        }
+      });
+    }
+
+    if (btnPush) {
+      btnPush.addEventListener('click', async () => {
+        try {
+          btnPush.disabled = true;
+          await Cloud.pushToCloud();
+          showToast('⬆ Progres perangkat ini berhasil disimpan ke Cloud!');
+        } catch (err) {
+          showToast(`Gagal simpan ke Cloud: ${err.message}`);
+        } finally {
+          btnPush.disabled = false;
+        }
+      });
+    }
+
+    if (btnOut) {
+      btnOut.addEventListener('click', async () => {
+        await Cloud.signOutGoogle();
+        showToast('Berhasil keluar dari akun Google.');
+      });
+    }
+  }
   
     // =========================================================
     // TOAST NOTIFICATION
