@@ -1,17 +1,16 @@
 /* =========================================================
-   JS/AI-SERVICE.JS — MESIN GEMINI 3.5 FLASH-LITE (CLEAN URL)
+   JS/AI-SERVICE.JS — MESIN GEMINI (VERIFIED SKD & MENTOR)
    ========================================================= */
 
 window.SKDAI = (function () {
-  const DISCOVERED_CACHE_KEY = 'skd2026_discovered_models_v4';
-  // Dirakit terpisah agar tidak pernah rusak jadi format link [url] saat copy-paste
+  const DISCOVERED_CACHE_KEY = 'skd2026_discovered_models_v5';
   const API_BASE = ['https:', '', 'generativelanguage.googleapis.com', 'v1beta'].join('/');
 
   const PREFERRED_ORDER = [
-    'gemini-3.5-flash-lite',
     'gemini-3.5-flash',
-    'gemini-2.5-flash-lite',
-    'gemini-2.5-flash'
+    'gemini-2.5-flash',
+    'gemini-3.5-flash-lite',
+    'gemini-2.5-flash-lite'
   ];
 
   function getApiKey() {
@@ -26,10 +25,11 @@ window.SKDAI = (function () {
     const lower = name.toLowerCase();
     const idx = PREFERRED_ORDER.findIndex(p => lower === p || lower.startsWith(p + '-'));
     if (idx !== -1) return idx;
-    if (lower.includes('3.5-flash-lite')) return 0;
-    if (lower.includes('3.5-flash')) return 1;
-    if (lower.includes('flash-lite')) return 2;
-    if (lower.includes('flash')) return 3;
+    if (lower.includes('3.5-flash') && !lower.includes('lite')) return 0;
+    if (lower.includes('2.5-flash') && !lower.includes('lite')) return 1;
+    if (lower.includes('3.5-flash-lite')) return 2;
+    if (lower.includes('flash-lite')) return 3;
+    if (lower.includes('flash')) return 4;
     return 99;
   }
 
@@ -96,7 +96,7 @@ window.SKDAI = (function () {
   }
 
   async function getModelQueue() {
-    const selected = window.SKDData ? normalizeModelName(window.SKDData.getModel()) : 'gemini-3.5-flash-lite';
+    const selected = window.SKDData ? normalizeModelName(window.SKDData.getModel()) : 'gemini-2.5-flash';
     const apiKey = getApiKey();
     let available = [];
 
@@ -162,7 +162,7 @@ window.SKDAI = (function () {
     );
   }
 
-  async function callGeminiJson(promptText, temperature = 0.75, timeoutMs = 35000) {
+  async function callGeminiJson(promptText, temperature = 0.45, timeoutMs = 42000) {
     if (typeof navigator !== 'undefined' && navigator.onLine === false) {
       throw new Error('Perangkat sedang Offline. Hubungkan internet untuk memakai fitur AI.');
     }
@@ -265,7 +265,20 @@ window.SKDAI = (function () {
         score: Number.isFinite(Number(opt.score)) ? Number(opt.score) : 0
       }));
 
-      if (!cleanOpts.some(o => o.score === 5) && cleanOpts.length > 0) {
+      // Pastikan TWK & TIU hanya punya tepat 1 opsi bernilai 5 dan 4 opsi bernilai 0
+      if (validCat === 'TWK' || validCat === 'TIU') {
+        let foundFive = false;
+        cleanOpts.forEach(o => {
+          if (o.score === 5 && !foundFive) {
+            foundFive = true;
+          } else {
+            o.score = 0;
+          }
+        });
+        if (!foundFive && cleanOpts.length > 0) {
+          cleanOpts[0].score = 5;
+        }
+      } else if (!cleanOpts.some(o => o.score === 5) && cleanOpts.length > 0) {
         cleanOpts[0].score = 5;
       }
 
@@ -291,21 +304,22 @@ window.SKDAI = (function () {
       .join('\n');
 
     const promptText =
-      'Anda adalah pembuat soal resmi SKD CPNS BKN 2026 tingkat HOTS.\n' +
+      'Anda adalah pembuat soal resmi SKD CPNS BKN 2026 tingkat HOTS yang sangat teliti.\n' +
       'Buat TEPAT 15 soal baru yang 100% orisinal dengan komposisi:\n' +
       '- 5 soal TWK (Nasionalisme, Integritas, Bela Negara, Empat Konsensus Kebangsaan, Bahasa Indonesia)\n' +
       '- 5 soal TIU (Silogisme 3 Premis, Penalaran Induktif, Penalaran Analitis, Perbandingan Kuantitatif 3 Data, Deret/Logika Pola)\n' +
       '- 5 soal TKP (Pelayanan Publik, Adaptasi terhadap Perkembangan TIK, Jejaring Kerja, Profesionalisme, Anti Radikalisme)\n\n' +
-      'Aturan skor:\n' +
-      '- Tiap soal punya 5 opsi (A, B, C, D, E) dengan posisi jawaban terbaik acak.\n' +
-      '- TWK & TIU: 1 opsi benar score: 5, 4 opsi lain score: 0.\n' +
-      '- TKP: 5 opsi bernilai unik 5, 4, 3, 2, dan 1.\n' +
+      'ATURAN VERIFIKASI WAJIB (ANTI KUNCI SALAH):\n' +
+      '1. Untuk setiap soal TIU (hitungan kuantitatif, perbandingan X/Y/Z, deret, silogisme, maupun posisi duduk/urutan), hitung nilainya terlebih dahulu secara matematis, lalu UJI SATU PER SATU seluruh opsi A, B, C, D, dan E terhadap semua syarat soal sebelum menetapkan score: 5.\n' +
+      '2. Pastikan untuk TWK dan TIU hanya ada TEPAT 1 opsi yang 100% benar (score: 5) dan 4 opsi lainnya PASTI salah/melanggar minimal satu syarat (score: 0). Jangan pernah membuat soal yang tidak memiliki opsi benar atau memiliki dua opsi benar.\n' +
+      '3. Untuk TKP, berikan skor unik 5, 4, 3, 2, dan 1 pada kelima opsi berdasarkan tingkat integritas, pelayanan publik, dan profesionalisme ASN.\n' +
+      '4. Kolom "explanation" harus berisi langkah penyelesaian akhir yang bersih, runtut, dan pasti. DILARANG menulis monolog ragu-ragu atau koreksi diri di dalam explanation (seperti "Tunggu...", "Mari hitung ulang...", "Oh, syarat...").\n' +
       `- Seed acak: ${seed}\n` +
       (avoidSamples ? `Hindari mengulang kasus berikut:\n${avoidSamples}\n` : '') +
       'Balas HANYA JSON Array valid tanpa teks tambahan:\n' +
       '[{"category":"TWK","subtopic":"...","stimulus":"","question":"...","options":[{"label":"A","text":"...","score":0}],"explanation":"...","secretTrick":"..."}]';
 
-    const res = await callGeminiJson(promptText, 0.85, 38000);
+    const res = await callGeminiJson(promptText, 0.45, 45000);
     const normalized = normalizeQuestionList(res.data, 'ai');
 
     const twk = normalized.filter(q => q.category === 'TWK').slice(0, 5);
@@ -333,7 +347,7 @@ window.SKDAI = (function () {
       'Balas HANYA JSON valid: {"formula":"..."}';
 
     try {
-      const res = await callGeminiJson(promptText, 0.35, 16000);
+      const res = await callGeminiJson(promptText, 0.3, 16000);
       if (res?.data && typeof res.data.formula === 'string' && res.data.formula.trim()) {
         return { text: res.data.formula.trim(), modelUsed: res.modelUsed };
       }
@@ -353,7 +367,7 @@ window.SKDAI = (function () {
       'Balas HANYA JSON valid: {"clue":"..."}';
 
     try {
-      const res = await callGeminiJson(promptText, 0.35, 16000);
+      const res = await callGeminiJson(promptText, 0.3, 16000);
       if (res?.data && typeof res.data.clue === 'string' && res.data.clue.trim()) {
         return { text: res.data.clue.trim(), modelUsed: res.modelUsed };
       }
@@ -364,21 +378,25 @@ window.SKDAI = (function () {
   async function askMentorFollowup(q, userAnswerLabel, userQuestion) {
     const bestOpt = (q.options || []).reduce((a, b) => (a.score > b.score ? a : b));
     const userOpt = (q.options || []).find(o => o.label === userAnswerLabel);
-    const optsSummary = (q.options || []).map(o => `${o.label}. ${o.text} [Skor: ${o.score}]`).join('\n');
+    const optsSummary = (q.options || []).map(o => `${o.label}. ${o.text}`).join('\n');
 
     const promptText =
-      'Kamu adalah mentor SKD CPNS BKN 2026. Jawab pertanyaan lanjutan peserta tentang soal berikut secara jelas dan ringkas (maksimal 130 kata), ' +
-      'bandingkan kelemahan opsi peserta dengan kunci terbaik, lalu tutup dengan 1 kalimat "Poin Ingat BKN".\n\n' +
+      'Kamu adalah Mentor SKD CPNS BKN 2026 yang objektif, jujur, dan teliti.\n\n' +
+      'ATURAN WAJIB:\n' +
+      '1. Hitung dan verifikasi soal ini secara MANDIRI dari nol tanpa memihak kunci tersimpan maupun pilihan peserta.\n' +
+      '2. DILARANG membela kunci tersimpan jika ternyata salah hitung atau melanggar syarat soal. DILARANG mengarang alasan palsu seperti "ralat soal BKN" atau mengubah angka/syarat pada soal.\n' +
+      '3. Jika kunci tersimpan di bank soal keliru atau tidak ada opsi yang memenuhi semua syarat soal, akui secara jujur di awal kalimat ("Koreksi: hitungan/analisis kamu tepat, kunci di bank soal ini memang keliru..."), lalu tunjukkan hasil perhitungan yang sebenarnya.\n' +
+      '4. Jika kunci tersimpan memang benar, jelaskan pembuktiannya secara singkat, jelas, dan sopan dalam Bahasa Indonesia (maksimal 130 kata), lalu tutup dengan 1 kalimat "Poin Ingat BKN".\n\n' +
       `Kategori: ${q.category} (${q.subtopic})\n` +
       (q.stimulus ? `Stimulus: ${q.stimulus}\n` : '') +
-      `Soal: ${q.question}\nOpsi:\n${optsSummary}\n` +
-      `Pilihan Peserta: ${userOpt ? `${userOpt.label} (Skor ${userOpt.score})` : 'Kosong'}\n` +
-      `Kunci Terbaik: ${bestOpt.label} (Skor ${bestOpt.score})\n` +
-      `Pembahasan: ${q.explanation}\n\n` +
-      `Pertanyaan Peserta: "${String(userQuestion || '').trim()}"\n\n` +
+      `Soal: ${q.question}\n` +
+      `Pilihan Opsi:\n${optsSummary}\n` +
+      `Pilihan Peserta: ${userOpt ? `${userOpt.label}. ${userOpt.text}` : 'Kosong'}\n` +
+      `Kunci Tersimpan di Bank Soal: ${bestOpt.label}. ${bestOpt.text}\n` +
+      `Pertanyaan/Sanggahan Peserta: "${String(userQuestion || '').trim()}"\n\n` +
       'Balas HANYA JSON valid: {"answer":"..."}';
 
-    const res = await callGeminiJson(promptText, 0.45, 22000);
+    const res = await callGeminiJson(promptText, 0.25, 24000);
 
     if (res?.data && typeof res.data.answer === 'string' && res.data.answer.trim()) {
       return { text: res.data.answer.trim(), modelUsed: res.modelUsed };
@@ -388,7 +406,8 @@ window.SKDAI = (function () {
 
   function getManualGeneratorPrompt() {
     return (
-      'Buatkan tepat 15 soal HOTS baru SKD CPNS 2026 (5 TWK, 5 TIU, dan 5 TKP) dalam format JSON Array murni:\n' +
+      'Buatkan tepat 15 soal HOTS baru SKD CPNS 2026 (5 TWK, 5 TIU, dan 5 TKP) dalam format JSON Array murni. ' +
+      'Pastikan setiap soal TIU sudah dihitung dan diuji semua opsinya agar hanya ada tepat 1 jawaban benar (score: 5) dan penjelasan akhir yang rapi tanpa monolog ragu-ragu:\n' +
       '[{"category":"TWK","subtopic":"Nasionalisme","stimulus":"","question":"...","options":[{"label":"A","text":"...","score":0},{"label":"B","text":"...","score":5},{"label":"C","text":"...","score":0},{"label":"D","text":"...","score":0},{"label":"E","text":"...","score":0}],"explanation":"...","secretTrick":"..."}]'
     );
   }
