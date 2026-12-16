@@ -1205,24 +1205,30 @@
     function renderHistoryTrendChart() {
       const container = document.getElementById('historyTrendChart');
       if (!container) return;
-  
-      if (examHistory.length === 0) {
+
+      // Hanya masukkan sesi paket lengkap (>= 15 soal & ada subtes campuran) ke Grafik Tren 550
+      const fullSessions = examHistory.filter(ses => {
+        const qCount = Array.isArray(ses.questions) ? ses.questions.length : Math.round((ses.maxSessionScore || 0) / 5);
+        return qCount >= 15 && ses.examType === 'ALL';
+      });
+
+      if (fullSessions.length === 0) {
         container.innerHTML = `
           <div class="trend-chart-head">
             <span class="trend-chart-title">📈 Grafik Tren Proyeksi SKD (Skala 550)</span>
           </div>
           <div class="empty-state" style="padding:16px;">
-            Selesaikan minimal 1 sesi ujian untuk mulai memantau grafik kenaikan skor SKD 550 Anda.
+            Belum ada sesi Simulasi Paket Lengkap (≥ 15 soal). Paket latihan 5 soal tidak dihitung di grafik tren agar kurva 550 tetap akurat.
           </div>
         `;
         return;
       }
-  
-      // Ambil maks 12 sesi terbaru dalam urutan kronologis (lama -> baru)
-      const series = examHistory.slice(0, 12).reverse();
+
+      // Ambil maks 12 sesi lengkap terbaru dalam urutan kronologis (lama -> baru)
+      const series = fullSessions.slice(0, 12).reverse();
       const pgKey = prefs.pgCategory || 'UMUM';
       const pgTotal = (Data.PG_CONFIGS[pgKey] || Data.PG_CONFIGS.UMUM).total;
-  
+
       const latest = series[series.length - 1].projectedTotal || 0;
       const prev = series.length >= 2 ? (series[series.length - 2].projectedTotal || 0) : null;
       const avg = Math.round(series.reduce((s, item) => s + (item.projectedTotal || 0), 0) / series.length);
@@ -1279,7 +1285,7 @@
         y: yFor(ses.projectedTotal || 0),
         val: ses.projectedTotal || 0,
         pass: Boolean(ses.overallPass),
-        num: examHistory.length - (series.length - 1 - idx)
+        num: fullSessions.length - (series.length - 1 - idx)
       }));
   
       const polyPoints = pts.map(p => `${p.x.toFixed(1)},${p.y.toFixed(1)}`).join(' ');
