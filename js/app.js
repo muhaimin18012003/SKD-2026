@@ -536,10 +536,14 @@
       Helper.onQuestionChanged(q);
   
       const matrixEl = document.getElementById('qMatrixContainer');
-      if (q.matrixData && Array.isArray(q.matrixData)) {
+      let parsedMatrix = q.matrixData;
+      if (typeof parsedMatrix === 'string' && parsedMatrix.trim().startsWith('[')) {
+        try { parsedMatrix = JSON.parse(parsedMatrix); } catch (e) { parsedMatrix = null; }
+      }
+      if (parsedMatrix && Array.isArray(parsedMatrix)) {
         matrixEl.classList.remove('hidden');
         let cells = '';
-        q.matrixData.forEach(row => {
+        parsedMatrix.forEach(row => {
           row.forEach(cell => {
             const isTarget = String(cell).includes('?');
             cells += `<div class="matrix-cell ${isTarget ? 'target' : ''}">${esc(cell)}</div>`;
@@ -1694,6 +1698,9 @@
   // =========================================================
   // CLOUD SYNC UI & HANDLERS (FIREBASE GOOGLE AUTH)
   // =========================================================
+  // =========================================================
+  // CLOUD SYNC UI & HANDLERS (FIREBASE GOOGLE AUTH)
+  // =========================================================
   function reloadAllLocalState() {
     questionBank = Data.getQuestionBank();
     rpgStats = Data.getRpgStats();
@@ -1822,7 +1829,7 @@
       });
     }
   }
-  
+
     // =========================================================
     // TOAST NOTIFICATION
     // =========================================================
