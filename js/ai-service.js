@@ -1,5 +1,5 @@
 /* =========================================================
-   JS/AI-SERVICE.JS — MESIN GEMINI (VERIFIED SKD & MENTOR)
+   JS/AI-SERVICE.JS — MESIN GEMINI (VERIFIED & VARIATIVE SKD)
    ========================================================= */
 
 window.SKDAI = (function () {
@@ -298,28 +298,75 @@ window.SKDAI = (function () {
 
   async function generateExamSet(existingBank = []) {
     const seed = Math.floor(Math.random() * 999999);
+
+    // Bank variasi subtopik agar setiap generate memakai rumus & tipe soal yang berbeda
+    const twkPool = [
+      'Nasionalisme dalam Kasus Globalisasi',
+      'Integritas & Konflik Kepentingan ASN',
+      'Bela Negara Non-Militer & Siber',
+      'Empat Konsensus: Pancasila & UUD 1945',
+      'Bahasa Indonesia: Kalimat Efektif & Paragraf Padu',
+      'Bhineka Tunggal Ika & Moderasi Sosial',
+      'Sejarah Pergerakan & Ketatanegaraan RI',
+      'Etika Publik & Anti Korupsi'
+    ];
+    const tiuPool = [
+      'Aritmatika Sosial (Diskon/Untung-Rugi/Bunga)',
+      'Perbandingan Senilai & Berbalik Nilai (Pekerja-Waktu)',
+      'Kecepatan, Jarak, dan Waktu Berpapasan/Menyusul',
+      'Deret Angka & Huruf Pola Bertingkat',
+      'Silogisme Kategorik 3 Premis',
+      'Penalaran Analitis (Jadwal/Urutan/Posisi)',
+      'Peluang, Permutasi, atau Kombinasi Dasar',
+      'Interpretasi Data Tabel/Persentase',
+      'Operasi Aljabar & Pecahan Campuran'
+    ];
+    const tkpPool = [
+      'Pelayanan Publik di Loket & Keluhan Warga',
+      'Adaptasi TIK, Keamanan Data & AI Kerja',
+      'Jejaring Kerja Lintas Instansi',
+      'Profesionalisme & Manajemen Konflik Tim',
+      'Anti Radikalisme & Wawasan Kebangsaan Digital',
+      'Sosial Budaya & Layanan Daerah Terpencil'
+    ];
+
+    const pickRandom = (arr, n) => {
+      const copy = arr.slice();
+      for (let i = copy.length - 1; i > 0; i--) {
+        const j = Math.floor(Math.random() * (i + 1));
+        [copy[i], copy[j]] = [copy[j], copy[i]];
+      }
+      return copy.slice(0, n);
+    };
+
+    const chosenTwk = pickRandom(twkPool, 5);
+    const chosenTiu = pickRandom(tiuPool, 5);
+    const chosenTkp = pickRandom(tkpPool, 5);
+
     const avoidSamples = (existingBank || [])
-      .slice(-6)
-      .map(q => `- [${q.category}/${q.subtopic}] ${String(q.question || '').slice(0, 60)}...`)
+      .slice(-15)
+      .map(q => `- [${q.category}/${q.subtopic}] ${String(q.question || '').slice(0, 100)}`)
       .join('\n');
 
     const promptText =
-      'Anda adalah pembuat soal resmi SKD CPNS BKN 2026 tingkat HOTS yang sangat teliti.\n' +
-      'Buat TEPAT 15 soal baru yang 100% orisinal dengan komposisi:\n' +
-      '- 5 soal TWK (Nasionalisme, Integritas, Bela Negara, Empat Konsensus Kebangsaan, Bahasa Indonesia)\n' +
-      '- 5 soal TIU (Silogisme 3 Premis, Penalaran Induktif, Penalaran Analitis, Perbandingan Kuantitatif 3 Data, Deret/Logika Pola)\n' +
-      '- 5 soal TKP (Pelayanan Publik, Adaptasi terhadap Perkembangan TIK, Jejaring Kerja, Profesionalisme, Anti Radikalisme)\n\n' +
+      'Anda adalah pembuat soal resmi SKD CPNS BKN 2026 tingkat HOTS yang sangat teliti dan kreatif.\n' +
+      'Buat TEPAT 15 soal baru yang 100% orisinal dengan subtopik dan rumus berbeda sesuai daftar berikut:\n' +
+      `- 5 soal TWK: ${chosenTwk.join('; ')}\n` +
+      `- 5 soal TIU: ${chosenTiu.join('; ')}\n` +
+      `- 5 soal TKP: ${chosenTkp.join('; ')}\n\n` +
+      'ATURAN VARIASI & ANTI DUPLIKAT:\n' +
+      '1. Gunakan konteks cerita, nama tokoh, skenario, angka, dan rumus matematika yang SEPENUHNYA BARU. Jangan mengulang pola soal X/Y/Z atau posisi duduk P-Q-R-S-T jika tidak ada di daftar subtopik di atas.\n' +
+      (avoidSamples ? `2. DILARANG membuat soal yang mirip atau menggunakan rumus/angka sama dengan soal berikut:\n${avoidSamples}\n\n` : '\n') +
       'ATURAN VERIFIKASI WAJIB (ANTI KUNCI SALAH):\n' +
-      '1. Untuk setiap soal TIU (hitungan kuantitatif, perbandingan X/Y/Z, deret, silogisme, maupun posisi duduk/urutan), hitung nilainya terlebih dahulu secara matematis, lalu UJI SATU PER SATU seluruh opsi A, B, C, D, dan E terhadap semua syarat soal sebelum menetapkan score: 5.\n' +
-      '2. Pastikan untuk TWK dan TIU hanya ada TEPAT 1 opsi yang 100% benar (score: 5) dan 4 opsi lainnya PASTI salah/melanggar minimal satu syarat (score: 0). Jangan pernah membuat soal yang tidak memiliki opsi benar atau memiliki dua opsi benar.\n' +
-      '3. Untuk TKP, berikan skor unik 5, 4, 3, 2, dan 1 pada kelima opsi berdasarkan tingkat integritas, pelayanan publik, dan profesionalisme ASN.\n' +
-      '4. Kolom "explanation" harus berisi langkah penyelesaian akhir yang bersih, runtut, dan pasti. DILARANG menulis monolog ragu-ragu atau koreksi diri di dalam explanation (seperti "Tunggu...", "Mari hitung ulang...", "Oh, syarat...").\n' +
+      '1. Untuk setiap soal TIU, hitung nilainya terlebih dahulu secara matematis, lalu UJI SATU PER SATU seluruh opsi A, B, C, D, dan E terhadap semua syarat soal sebelum menetapkan score: 5.\n' +
+      '2. Pastikan untuk TWK dan TIU hanya ada TEPAT 1 opsi yang 100% benar (score: 5) dan 4 opsi lainnya PASTI salah/melanggar minimal satu syarat (score: 0).\n' +
+      '3. Untuk TKP, berikan skor unik 5, 4, 3, 2, dan 1 pada kelima opsi berdasarkan integritas, pelayanan publik, dan profesionalisme ASN.\n' +
+      '4. Kolom "explanation" harus berisi langkah penyelesaian akhir yang bersih, runtut, dan pasti tanpa monolog ragu-ragu.\n' +
       `- Seed acak: ${seed}\n` +
-      (avoidSamples ? `Hindari mengulang kasus berikut:\n${avoidSamples}\n` : '') +
       'Balas HANYA JSON Array valid tanpa teks tambahan:\n' +
       '[{"category":"TWK","subtopic":"...","stimulus":"","question":"...","options":[{"label":"A","text":"...","score":0}],"explanation":"...","secretTrick":"..."}]';
 
-    const res = await callGeminiJson(promptText, 0.45, 45000);
+    const res = await callGeminiJson(promptText, 0.78, 45000);
     const normalized = normalizeQuestionList(res.data, 'ai');
 
     const twk = normalized.filter(q => q.category === 'TWK').slice(0, 5);
