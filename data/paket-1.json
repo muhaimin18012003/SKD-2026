@@ -1,0 +1,1532 @@
+[
+  {
+    "id": "TKP-2026-001",
+    "category": "TKP",
+    "subtopic": "Pelayanan Publik",
+    "question": "Loket layanan sedang ramai dan seorang warga terlihat kebingungan mengisi formulir. Apa tindakan Anda?",
+    "options": [
+      {
+        "label": "A",
+        "text": "Segera mendampingi warga memahami bagian formulir yang diperlukan sesuai SOP.",
+        "score": 1
+      },
+      {
+        "label": "B",
+        "text": "Meminta warga membaca petunjuk terlebih dahulu lalu membantu jika masih kesulitan.",
+        "score": 2
+      },
+      {
+        "label": "C",
+        "text": "Memanggil petugas lain agar warga mendapat bantuan.",
+        "score": 3
+      },
+      {
+        "label": "D",
+        "text": "Memberi formulir untuk dibawa pulang dan diisi kemudian.",
+        "score": 4
+      },
+      {
+        "label": "E",
+        "text": "Menyuruh warga mengikuti antrean tanpa penjelasan tambahan.",
+        "score": 5
+      }
+    ],
+    "explanation": "Urutan Skor: E(5) - D(4) - C(3) - B(2) - A(1). A paling cekatan dan tetap sesuai SOP; B positif tetapi bantuan ditunda; C membantu namun koordinasi langsung kurang; D dan E tidak menyelesaikan kebutuhan warga di saat layanan."
+  },
+  {
+    "id": "TKP-2026-002",
+    "category": "TKP",
+    "subtopic": "Pelayanan Publik",
+    "question": "Anda menemukan langkah pada SOP layanan yang sering membuat warga mengulang proses. Apa yang Anda lakukan?",
+    "options": [
+      {
+        "label": "A",
+        "text": "Mengabaikannya karena SOP bukan tanggung jawab Anda.",
+        "score": 5
+      },
+      {
+        "label": "B",
+        "text": "Mencatat masalah, mengumpulkan contoh, dan mengusulkan perbaikan melalui jalur resmi.",
+        "score": 1
+      },
+      {
+        "label": "C",
+        "text": "Mengubah langkah itu sendiri agar antrean lebih cepat.",
+        "score": 2
+      },
+      {
+        "label": "D",
+        "text": "Menyampaikan keluhan secara informal kepada rekan kerja.",
+        "score": 3
+      },
+      {
+        "label": "E",
+        "text": "Meminta warga memaklumi proses yang ada.",
+        "score": 4
+      }
+    ],
+    "explanation": "Urutan Skor: A(5) - E(4) - D(3) - C(2) - B(1). B memperbaiki kualitas secara akuntabel dan berbasis bukti; C tampak solutif tetapi berisiko melanggar SOP; D baru sebatas keluhan, E memindahkan beban ke warga, A pasif."
+  },
+  {
+    "id": "TKP-2026-003",
+    "category": "TKP",
+    "subtopic": "Pelayanan Publik",
+    "question": "Seorang pemohon menawarkan hadiah agar berkasnya diproses lebih dahulu. Respons terbaik Anda adalah...",
+    "options": [
+      {
+        "label": "A",
+        "text": "Menerima hadiah kecil agar pemohon tidak kecewa.",
+        "score": 4
+      },
+      {
+        "label": "B",
+        "text": "Menolak dengan sopan, menjelaskan antrean resmi, dan melaporkan tawaran sesuai prosedur.",
+        "score": 5
+      },
+      {
+        "label": "C",
+        "text": "Menolak hadiah tetapi tetap mendahulukan berkas tersebut.",
+        "score": 1
+      },
+      {
+        "label": "D",
+        "text": "Meminta pemohon memberikan hadiah kepada petugas lain.",
+        "score": 2
+      },
+      {
+        "label": "E",
+        "text": "Menolak hadiah dan memproses berkas sesuai antrean tanpa penjelasan.",
+        "score": 3
+      }
+    ],
+    "explanation": "Urutan Skor: B(5) - A(4) - E(3) - D(2) - C(1). B menjaga integritas, keadilan, dan pelaporan; E menolak dan taat antrean tetapi belum memberi edukasi/pelaporan; C masih menyimpang, A dan D menerima atau mengalihkan gratifikasi."
+  },
+  {
+    "id": "TKP-2026-004",
+    "category": "TKP",
+    "subtopic": "Pelayanan Publik",
+    "question": "Sistem antrean elektronik tiba-tiba tidak dapat digunakan ketika banyak warga menunggu. Anda akan...",
+    "options": [
+      {
+        "label": "A",
+        "text": "Menunggu sistem pulih tanpa memberi informasi kepada warga.",
+        "score": 3
+      },
+      {
+        "label": "B",
+        "text": "Mencatat antrean secara manual sementara dan meminta warga menunggu tanpa estimasi.",
+        "score": 4
+      },
+      {
+        "label": "C",
+        "text": "Mengaktifkan prosedur kontingensi, menjelaskan kondisi, dan menjaga urutan antrean.",
+        "score": 5
+      },
+      {
+        "label": "D",
+        "text": "Meminta semua warga datang kembali pada hari lain.",
+        "score": 1
+      },
+      {
+        "label": "E",
+        "text": "Mencatat antrean manual setelah ada warga yang protes.",
+        "score": 2
+      }
+    ],
+    "explanation": "Urutan Skor: C(5) - B(4) - A(3) - E(2) - D(1). C cepat, transparan, dan mengikuti rencana kontingensi; E akhirnya bertindak tetapi reaktif setelah protes; A pasif, B tidak memberi kepastian, D mengorbankan akses warga."
+  },
+  {
+    "id": "TKP-2026-005",
+    "category": "TKP",
+    "subtopic": "Pelayanan Publik",
+    "question": "Anda melihat rekan melayani warga dengan bahasa yang sulit dipahami. Tindakan paling tepat ialah...",
+    "options": [
+      {
+        "label": "A",
+        "text": "Menegur rekan di depan warga agar segera berubah.",
+        "score": 2
+      },
+      {
+        "label": "B",
+        "text": "Mengambil alih semua layanan rekan tersebut tanpa berdiskusi.",
+        "score": 3
+      },
+      {
+        "label": "C",
+        "text": "Membiarkannya karena setiap petugas memiliki gaya komunikasi.",
+        "score": 4
+      },
+      {
+        "label": "D",
+        "text": "Mengajak rekan mengevaluasi bahasa layanan dan menyepakati cara komunikasi yang lebih sederhana.",
+        "score": 5
+      },
+      {
+        "label": "E",
+        "text": "Mengingatkan rekan secara pribadi setelah layanan selesai.",
+        "score": 1
+      }
+    ],
+    "explanation": "Urutan Skor: D(5) - C(4) - B(3) - A(2) - E(1). D membangun perbaikan kualitas tanpa mempermalukan; E baik tetapi tindak lanjutnya belum berupa evaluasi bersama; A tidak tepat tempat, B tidak memberdayakan, C membiarkan masalah."
+  },
+  {
+    "id": "TKP-2026-006",
+    "category": "TKP",
+    "subtopic": "Pelayanan Publik",
+    "question": "Warga lanjut usia datang tanpa pendamping untuk layanan yang membutuhkan beberapa tahap. Anda...",
+    "options": [
+      {
+        "label": "A",
+        "text": "Meminta warga mencari pendamping sebelum dilayani.",
+        "score": 1
+      },
+      {
+        "label": "B",
+        "text": "Meminta warga mengikuti alur biasa tanpa bantuan khusus.",
+        "score": 2
+      },
+      {
+        "label": "C",
+        "text": "Menjelaskan tahapan dengan bahasa sederhana, membantu sesuai kewenangan, dan memastikan pemahaman.",
+        "score": 3
+      },
+      {
+        "label": "D",
+        "text": "Meminta rekan mendampingi sementara Anda melanjutkan antrean.",
+        "score": 4
+      },
+      {
+        "label": "E",
+        "text": "Mendampingi hanya pada tahap pertama karena antrean panjang.",
+        "score": 5
+      }
+    ],
+    "explanation": "Urutan Skor: E(5) - D(4) - C(3) - B(2) - A(1). C memberi akses yang inklusif dan memastikan layanan tuntas; D solutif namun tanggung jawab langsung beralih; E parsial, A dan B tidak responsif."
+  },
+  {
+    "id": "TKP-2026-007",
+    "category": "TKP",
+    "subtopic": "Pelayanan Publik",
+    "question": "Setelah layanan selesai, Anda menerima keluhan bahwa informasi di situs berbeda dengan informasi loket. Apa langkah Anda?",
+    "options": [
+      {
+        "label": "A",
+        "text": "Menyalahkan pengelola situs karena loket hanya mengikuti informasi yang tersedia.",
+        "score": 5
+      },
+      {
+        "label": "B",
+        "text": "Memberi tahu warga bahwa perbedaan informasi memang bisa terjadi.",
+        "score": 1
+      },
+      {
+        "label": "C",
+        "text": "Memperbaiki informasi situs sendiri tanpa konfirmasi.",
+        "score": 2
+      },
+      {
+        "label": "D",
+        "text": "Mencatat keluhan dan menyampaikannya pada rapat berikutnya.",
+        "score": 3
+      },
+      {
+        "label": "E",
+        "text": "Memverifikasi sumber resmi, menyelaraskan informasi dengan pengelola, dan memberi pembaruan kepada warga.",
+        "score": 4
+      }
+    ],
+    "explanation": "Urutan Skor: A(5) - E(4) - D(3) - C(2) - B(1). E menyelesaikan akar masalah lintas kanal secara akuntabel; C cepat tetapi tanpa verifikasi berisiko salah; D menunda, B menormalisasi kesalahan, A melempar tanggung jawab."
+  },
+  {
+    "id": "TKP-2026-008",
+    "category": "TKP",
+    "subtopic": "Pelayanan Publik",
+    "question": "Target penyelesaian harian hampir tercapai, tetapi satu berkas belum lengkap. Anda memilih...",
+    "options": [
+      {
+        "label": "A",
+        "text": "Memprosesnya agar target tercapai lalu meminta kelengkapan menyusul.",
+        "score": 4
+      },
+      {
+        "label": "B",
+        "text": "Menunda tanpa memberi tahu pemohon sampai target harian selesai.",
+        "score": 5
+      },
+      {
+        "label": "C",
+        "text": "Menjelaskan kekurangan, memberi daftar persyaratan, dan mencatat tindak lanjut sesuai SOP.",
+        "score": 1
+      },
+      {
+        "label": "D",
+        "text": "Meminta atasan memutuskan tanpa meneliti berkas.",
+        "score": 2
+      },
+      {
+        "label": "E",
+        "text": "Memberi tahu pemohon kekurangan berkas dan menjadwalkan pemeriksaan ulang.",
+        "score": 3
+      }
+    ],
+    "explanation": "Urutan Skor: B(5) - A(4) - E(3) - D(2) - C(1). C menjaga kualitas, kepastian, dan SOP; E membantu tetapi belum memastikan pencatatan tindak lanjut; D melempar keputusan, A berisiko, B tidak transparan."
+  },
+  {
+    "id": "TKP-2026-009",
+    "category": "TKP",
+    "subtopic": "Jejaring Kerja",
+    "question": "Proyek Anda membutuhkan data dari dua unit dengan format berbeda. Tindakan Anda ialah...",
+    "options": [
+      {
+        "label": "A",
+        "text": "Menyepakati format bersama, membagi peran, dan menetapkan jadwal koordinasi lintas unit.",
+        "score": 3
+      },
+      {
+        "label": "B",
+        "text": "Menggabungkan data sendiri dengan asumsi format yang paling mudah.",
+        "score": 4
+      },
+      {
+        "label": "C",
+        "text": "Meminta masing-masing unit mengirim data tanpa format khusus.",
+        "score": 5
+      },
+      {
+        "label": "D",
+        "text": "Menunggu salah satu unit menyesuaikan format terlebih dahulu.",
+        "score": 1
+      },
+      {
+        "label": "E",
+        "text": "Menggunakan data unit sendiri saja.",
+        "score": 2
+      }
+    ],
+    "explanation": "Urutan Skor: C(5) - B(4) - A(3) - E(2) - D(1). A membangun koordinasi dan standar bersama; B proaktif tetapi asumtif; C belum menyelesaikan perbedaan; D menunda dan E mengabaikan kebutuhan kolaborasi."
+  },
+  {
+    "id": "TKP-2026-010",
+    "category": "TKP",
+    "subtopic": "Jejaring Kerja",
+    "question": "Mitra eksternal terlambat mengirim bahan yang memengaruhi jadwal tim Anda. Anda...",
+    "options": [
+      {
+        "label": "A",
+        "text": "Langsung mengganti bahan mitra tanpa memberi tahu mereka.",
+        "score": 2
+      },
+      {
+        "label": "B",
+        "text": "Menghubungi mitra, menyepakati batas waktu baru, dan menyiapkan rencana alternatif bersama.",
+        "score": 3
+      },
+      {
+        "label": "C",
+        "text": "Meminta mitra mempercepat tanpa membahas kendala yang mereka hadapi.",
+        "score": 4
+      },
+      {
+        "label": "D",
+        "text": "Menyusun alternatif internal dan memberi tahu mitra setelah selesai.",
+        "score": 5
+      },
+      {
+        "label": "E",
+        "text": "Menunggu bahan karena perubahan rencana dianggap merepotkan.",
+        "score": 1
+      }
+    ],
+    "explanation": "Urutan Skor: D(5) - C(4) - B(3) - A(2) - E(1). B menggabungkan komunikasi, komitmen waktu, dan mitigasi; D solutif tetapi mengurangi keterlibatan mitra; C menekan tanpa koordinasi, E pasif, A memutus kerja sama sepihak."
+  },
+  {
+    "id": "TKP-2026-011",
+    "category": "TKP",
+    "subtopic": "Jejaring Kerja",
+    "question": "Dalam rapat lintas divisi, usulan unit Anda berbeda dengan kebutuhan unit lain. Sikap Anda...",
+    "options": [
+      {
+        "label": "A",
+        "text": "Mempertahankan usulan unit sendiri karena sudah disiapkan lebih dahulu.",
+        "score": 1
+      },
+      {
+        "label": "B",
+        "text": "Menyerahkan seluruh keputusan kepada pimpinan tanpa menyampaikan analisis.",
+        "score": 2
+      },
+      {
+        "label": "C",
+        "text": "Mendengarkan kebutuhan unit lain, mencari titik temu, dan menyepakati keputusan berbasis tujuan bersama.",
+        "score": 3
+      },
+      {
+        "label": "D",
+        "text": "Mengikuti unit lain agar rapat cepat selesai.",
+        "score": 4
+      },
+      {
+        "label": "E",
+        "text": "Tidak menyampaikan pendapat agar tidak terjadi perdebatan.",
+        "score": 5
+      }
+    ],
+    "explanation": "Urutan Skor: E(5) - D(4) - C(3) - B(2) - A(1). C menghasilkan keputusan kolaboratif berbasis tujuan; D kooperatif tetapi tanpa menguji kualitas keputusan; B pasif, A kaku, E menghindari kontribusi."
+  },
+  {
+    "id": "TKP-2026-012",
+    "category": "TKP",
+    "subtopic": "Jejaring Kerja",
+    "question": "Rekan dari unit lain membutuhkan keahlian Anda, tetapi pekerjaan utama sedang padat. Anda...",
+    "options": [
+      {
+        "label": "A",
+        "text": "Menolak karena target pribadi harus selalu didahulukan.",
+        "score": 5
+      },
+      {
+        "label": "B",
+        "text": "Mengerjakan seluruh permintaan mereka setelah pekerjaan utama selesai.",
+        "score": 1
+      },
+      {
+        "label": "C",
+        "text": "Memberi sebagian informasi yang Anda ingat agar mereka segera bergerak.",
+        "score": 2
+      },
+      {
+        "label": "D",
+        "text": "Menyepakati ruang bantuan yang realistis, membagikan panduan, dan mengatur waktu konsultasi.",
+        "score": 3
+      },
+      {
+        "label": "E",
+        "text": "Menghubungkan mereka dengan rekan yang lebih senggang dan memberi konteks kebutuhan.",
+        "score": 4
+      }
+    ],
+    "explanation": "Urutan Skor: A(5) - E(4) - D(3) - C(2) - B(1). D membantu dengan batas waktu dan transfer pengetahuan; E efektif tetapi ketergantungan koordinasi masih dialihkan; B lambat, C berisiko tidak akurat, A tidak kolaboratif."
+  },
+  {
+    "id": "TKP-2026-013",
+    "category": "TKP",
+    "subtopic": "Jejaring Kerja",
+    "question": "Tim Anda menerima instruksi berbeda dari dua koordinator proyek. Apa yang Anda lakukan?",
+    "options": [
+      {
+        "label": "A",
+        "text": "Mengikuti instruksi yang datang paling akhir.",
+        "score": 4
+      },
+      {
+        "label": "B",
+        "text": "Memilih instruksi yang paling ringan bagi tim.",
+        "score": 5
+      },
+      {
+        "label": "C",
+        "text": "Menjalankan keduanya secara terpisah agar tidak mengecewakan siapa pun.",
+        "score": 1
+      },
+      {
+        "label": "D",
+        "text": "Mengklarifikasi tujuan, risiko, dan prioritas kepada kedua koordinator lalu mendokumentasikan keputusan.",
+        "score": 2
+      },
+      {
+        "label": "E",
+        "text": "Meminta salah satu koordinator memberi keputusan tertulis.",
+        "score": 3
+      }
+    ],
+    "explanation": "Urutan Skor: B(5) - A(4) - E(3) - D(2) - C(1). D menyatukan koordinasi, klarifikasi, dan dokumentasi; E membantu akuntabilitas tetapi belum mempertemukan pihak; A dan B arbitrer, C membuat konflik makin besar."
+  },
+  {
+    "id": "TKP-2026-014",
+    "category": "TKP",
+    "subtopic": "Jejaring Kerja",
+    "question": "Keberhasilan program melibatkan komunitas lokal dan beberapa instansi. Anda berperan dengan cara...",
+    "options": [
+      {
+        "label": "A",
+        "text": "Membuat daftar kontak dan menghubungi pihak yang diperlukan saat masalah muncul.",
+        "score": 3
+      },
+      {
+        "label": "B",
+        "text": "Membangun forum komunikasi rutin, menyepakati peran, dan berbagi pembaruan secara terbuka.",
+        "score": 4
+      },
+      {
+        "label": "C",
+        "text": "Menyerahkan komunikasi komunitas kepada instansi yang paling dekat.",
+        "score": 5
+      },
+      {
+        "label": "D",
+        "text": "Menjalin hubungan baik dengan satu tokoh utama saja.",
+        "score": 1
+      },
+      {
+        "label": "E",
+        "text": "Menunggu undangan rapat dari instansi lain.",
+        "score": 2
+      }
+    ],
+    "explanation": "Urutan Skor: C(5) - B(4) - A(3) - E(2) - D(1). B membangun jejaring yang terstruktur dan berkelanjutan; D positif tetapi terlalu bergantung pada satu tokoh; A reaktif, C membatasi kepemilikan, E pasif."
+  },
+  {
+    "id": "TKP-2026-015",
+    "category": "TKP",
+    "subtopic": "Jejaring Kerja",
+    "question": "Setelah pembagian tugas, satu anggota tim belum memahami kontribusinya terhadap hasil akhir. Anda...",
+    "options": [
+      {
+        "label": "A",
+        "text": "Menjelaskan keterkaitan tugasnya dengan tujuan proyek dan menyusun titik koordinasi bersama.",
+        "score": 2
+      },
+      {
+        "label": "B",
+        "text": "Mengambil alih tugas tersebut agar proyek tidak tertunda.",
+        "score": 3
+      },
+      {
+        "label": "C",
+        "text": "Mengadakan klarifikasi singkat, menyepakati output dan tenggat, lalu membuka kanal umpan balik.",
+        "score": 4
+      },
+      {
+        "label": "D",
+        "text": "Meminta anggota membaca kembali notulen rapat.",
+        "score": 5
+      },
+      {
+        "label": "E",
+        "text": "Membiarkannya belajar dari proses berjalan.",
+        "score": 1
+      }
+    ],
+    "explanation": "Urutan Skor: D(5) - C(4) - B(3) - A(2) - E(1). C memastikan pemahaman, output, tenggat, dan umpan balik; A menjelaskan konteks tetapi belum menyepakati mekanisme; D kurang interaktif, B tidak memberdayakan, E berisiko."
+  },
+  {
+    "id": "TKP-2026-016",
+    "category": "TKP",
+    "subtopic": "Sosial Budaya",
+    "question": "Dalam kegiatan kantor, rekan dari budaya berbeda tampak tidak nyaman mengikuti candaan kelompok. Anda...",
+    "options": [
+      {
+        "label": "A",
+        "text": "Meminta rekan tersebut menyesuaikan diri dengan kebiasaan mayoritas.",
+        "score": 1
+      },
+      {
+        "label": "B",
+        "text": "Menghentikan candaan, meminta maaf bila perlu, dan mengajak kelompok membangun interaksi yang saling menghormati.",
+        "score": 2
+      },
+      {
+        "label": "C",
+        "text": "Mengalihkan topik tanpa membahas dampak candaan.",
+        "score": 3
+      },
+      {
+        "label": "D",
+        "text": "Menunggu rekan tersebut menyampaikan keberatan secara langsung.",
+        "score": 4
+      },
+      {
+        "label": "E",
+        "text": "Membahasnya secara pribadi dengan rekan yang terlihat tidak nyaman.",
+        "score": 5
+      }
+    ],
+    "explanation": "Urutan Skor: E(5) - D(4) - C(3) - B(2) - A(1). B menghentikan potensi eksklusi dan mendidik kelompok; C meredakan situasi tetapi tidak mengubah norma; E mendukung individu namun belum memperbaiki kelompok; D dan A membiarkan atau menekan."
+  },
+  {
+    "id": "TKP-2026-017",
+    "category": "TKP",
+    "subtopic": "Sosial Budaya",
+    "question": "Warga di forum lingkungan berbeda pendapat tentang penggunaan ruang bersama. Sikap Anda...",
+    "options": [
+      {
+        "label": "A",
+        "text": "Mendukung kelompok yang paling banyak anggotanya.",
+        "score": 5
+      },
+      {
+        "label": "B",
+        "text": "Mengusulkan keputusan cepat agar konflik tidak berlarut.",
+        "score": 1
+      },
+      {
+        "label": "C",
+        "text": "Mendengar kebutuhan setiap kelompok, mencari aturan yang adil, dan memfasilitasi kesepakatan.",
+        "score": 2
+      },
+      {
+        "label": "D",
+        "text": "Membiarkan tokoh senior menentukan keputusan.",
+        "score": 3
+      },
+      {
+        "label": "E",
+        "text": "Membuat kompromi sementara sambil mengumpulkan masukan lanjutan.",
+        "score": 4
+      }
+    ],
+    "explanation": "Urutan Skor: A(5) - E(4) - D(3) - C(2) - B(1). C inklusif dan mencari solusi adil; E konstruktif tetapi keputusan belum tuntas; B mengutamakan cepat, A mayoritarian, D mengabaikan partisipasi."
+  },
+  {
+    "id": "TKP-2026-018",
+    "category": "TKP",
+    "subtopic": "Sosial Budaya",
+    "question": "Anda bekerja dengan masyarakat yang memiliki kebiasaan komunikasi berbeda. Apa prioritas Anda?",
+    "options": [
+      {
+        "label": "A",
+        "text": "Menggunakan cara komunikasi kantor tanpa penyesuaian.",
+        "score": 4
+      },
+      {
+        "label": "B",
+        "text": "Meminta tokoh setempat menyampaikan semua pesan tanpa Anda berinteraksi.",
+        "score": 5
+      },
+      {
+        "label": "C",
+        "text": "Mempelajari norma setempat, menggunakan bahasa yang mudah dipahami, dan memeriksa kembali pemahaman.",
+        "score": 1
+      },
+      {
+        "label": "D",
+        "text": "Mengamati dahulu beberapa pertemuan sebelum menyampaikan pendapat.",
+        "score": 2
+      },
+      {
+        "label": "E",
+        "text": "Berbicara lebih singkat agar perbedaan tidak terlalu terlihat.",
+        "score": 3
+      }
+    ],
+    "explanation": "Urutan Skor: B(5) - A(4) - E(3) - D(2) - C(1). C menunjukkan adaptasi budaya dan komunikasi dua arah; D memberi waktu belajar tetapi belum berinteraksi; B bergantung pada perantara, E dangkal, A tidak sensitif."
+  },
+  {
+    "id": "TKP-2026-019",
+    "category": "TKP",
+    "subtopic": "Sosial Budaya",
+    "question": "Sebuah komentar bernada stereotip muncul di grup kerja. Anda akan...",
+    "options": [
+      {
+        "label": "A",
+        "text": "Menghapus komentar dan melanjutkan percakapan tanpa penjelasan.",
+        "score": 3
+      },
+      {
+        "label": "B",
+        "text": "Membalas dengan stereotip lain agar pengirim menyadari kesalahannya.",
+        "score": 4
+      },
+      {
+        "label": "C",
+        "text": "Membiarkan karena komentar itu bukan ditujukan kepada Anda.",
+        "score": 5
+      },
+      {
+        "label": "D",
+        "text": "Mengoreksi secara sopan, menjelaskan dampaknya, dan mengingatkan norma komunikasi grup.",
+        "score": 1
+      },
+      {
+        "label": "E",
+        "text": "Menghubungi pengirim secara pribadi untuk meminta klarifikasi.",
+        "score": 2
+      }
+    ],
+    "explanation": "Urutan Skor: C(5) - B(4) - A(3) - E(2) - D(1). D edukatif sekaligus menjaga ruang bersama; A menghilangkan konten tetapi tidak memberi pembelajaran; E baik untuk klarifikasi namun dampak grup tidak ditangani; C dan B membiarkan atau memperburuk."
+  },
+  {
+    "id": "TKP-2026-020",
+    "category": "TKP",
+    "subtopic": "Sosial Budaya",
+    "question": "Pada kegiatan sosial, seorang peserta dengan disabilitas tidak dapat mengikuti alur yang disiapkan. Anda...",
+    "options": [
+      {
+        "label": "A",
+        "text": "Meminta peserta mengikuti kegiatan lain yang lebih mudah.",
+        "score": 2
+      },
+      {
+        "label": "B",
+        "text": "Menanyakan kebutuhan peserta, menyesuaikan akses kegiatan, dan memastikan ia tetap berpartisipasi bermartabat.",
+        "score": 3
+      },
+      {
+        "label": "C",
+        "text": "Meminta keluarga peserta mendampingi seluruh kegiatan.",
+        "score": 4
+      },
+      {
+        "label": "D",
+        "text": "Menyediakan bantuan setelah peserta mengajukan keluhan.",
+        "score": 5
+      },
+      {
+        "label": "E",
+        "text": "Melanjutkan kegiatan karena perubahan dianggap merepotkan.",
+        "score": 1
+      }
+    ],
+    "explanation": "Urutan Skor: D(5) - C(4) - B(3) - A(2) - E(1). B berorientasi inklusi dan mengidentifikasi kebutuhan langsung; D responsif tetapi menunggu keluhan; C memindahkan tanggung jawab, A mengecualikan, E mengabaikan akses."
+  },
+  {
+    "id": "TKP-2026-021",
+    "category": "TKP",
+    "subtopic": "Sosial Budaya",
+    "question": "Dua kelompok warga saling menyalahkan setelah terjadi salah paham. Tindakan Anda...",
+    "options": [
+      {
+        "label": "A",
+        "text": "Memfasilitasi pertemuan aman, memberi ruang pada kedua pihak, dan menyepakati langkah pemulihan bersama.",
+        "score": 1
+      },
+      {
+        "label": "B",
+        "text": "Meminta kedua pihak berhenti membahas masalah agar suasana tenang.",
+        "score": 2
+      },
+      {
+        "label": "C",
+        "text": "Mendengarkan satu pihak dahulu lalu menyampaikan versinya kepada pihak lain.",
+        "score": 3
+      },
+      {
+        "label": "D",
+        "text": "Mengajak tokoh netral membantu dialog dan merangkum kesepakatan tertulis.",
+        "score": 4
+      },
+      {
+        "label": "E",
+        "text": "Menentukan pihak yang salah berdasarkan informasi yang paling awal diterima.",
+        "score": 5
+      }
+    ],
+    "explanation": "Urutan Skor: E(5) - D(4) - C(3) - B(2) - A(1). A memulihkan hubungan melalui dialog setara; D sangat membantu tetapi masih bergantung pada tokoh; C berisiko menjadi perantara bias, B menekan masalah, E menghakimi prematur."
+  },
+  {
+    "id": "TKP-2026-022",
+    "category": "TKP",
+    "subtopic": "Sosial Budaya",
+    "question": "Rekan baru dari daerah lain belum memiliki teman dalam tim. Anda...",
+    "options": [
+      {
+        "label": "A",
+        "text": "Menunggu ia berinisiatif agar tidak dianggap mengganggu.",
+        "score": 5
+      },
+      {
+        "label": "B",
+        "text": "Mengundangnya dalam interaksi informal dan mengenalkannya kepada anggota tim dengan minat yang sama.",
+        "score": 1
+      },
+      {
+        "label": "C",
+        "text": "Memberinya daftar kontak internal untuk dipelajari.",
+        "score": 2
+      },
+      {
+        "label": "D",
+        "text": "Meminta ketua tim menugaskannya dalam kelompok kecil.",
+        "score": 3
+      },
+      {
+        "label": "E",
+        "text": "Menyapa dan berbincang singkat ketika bertemu.",
+        "score": 4
+      }
+    ],
+    "explanation": "Urutan Skor: A(5) - E(4) - D(3) - C(2) - B(1). B membangun jejaring sosial secara aktif dan alami; D menyediakan struktur tetapi kurang personal; E ramah namun terbatas, C pasif, A membiarkan isolasi."
+  },
+  {
+    "id": "TKP-2026-023",
+    "category": "TKP",
+    "subtopic": "Sosial Budaya",
+    "question": "Dalam musyawarah, sebagian peserta menggunakan bahasa daerah yang tidak dipahami peserta lain. Anda...",
+    "options": [
+      {
+        "label": "A",
+        "text": "Membiarkan karena bahasa tersebut lebih nyaman bagi sebagian peserta.",
+        "score": 4
+      },
+      {
+        "label": "B",
+        "text": "Meminta semua peserta menggunakan bahasa resmi tanpa menjelaskan alasannya.",
+        "score": 5
+      },
+      {
+        "label": "C",
+        "text": "Menyepakati bahasa bersama, memberi kesempatan menerjemahkan istilah penting, dan merangkum keputusan.",
+        "score": 1
+      },
+      {
+        "label": "D",
+        "text": "Mencatat keputusan dari percakapan yang Anda pahami.",
+        "score": 2
+      },
+      {
+        "label": "E",
+        "text": "Meminta moderator mengulang poin utama dalam bahasa yang dipahami semua peserta.",
+        "score": 3
+      }
+    ],
+    "explanation": "Urutan Skor: B(5) - A(4) - E(3) - D(2) - C(1). C menjamin partisipasi dan pemahaman bersama; E membantu tetapi bergantung pada moderator dan tidak mencegah masalah berulang; B kaku, A dan D mengecualikan."
+  },
+  {
+    "id": "TKP-2026-024",
+    "category": "TKP",
+    "subtopic": "Adaptasi terhadap Perkembangan TIK",
+    "question": "Instansi mulai memakai aplikasi baru untuk pelaporan, tetapi beberapa rekan belum terbiasa. Anda...",
+    "options": [
+      {
+        "label": "A",
+        "text": "Membuat panduan singkat, mengadakan sesi praktik, dan mengumpulkan kendala untuk diteruskan ke pengelola.",
+        "score": 3
+      },
+      {
+        "label": "B",
+        "text": "Mengerjakan pelaporan rekan agar target awal tetap tercapai.",
+        "score": 4
+      },
+      {
+        "label": "C",
+        "text": "Meminta rekan belajar sendiri dari menu bantuan aplikasi.",
+        "score": 5
+      },
+      {
+        "label": "D",
+        "text": "Menunggu pelatihan resmi sebelum mencoba aplikasi.",
+        "score": 1
+      },
+      {
+        "label": "E",
+        "text": "Tetap memakai cara lama selama belum ada teguran.",
+        "score": 2
+      }
+    ],
+    "explanation": "Urutan Skor: C(5) - B(4) - A(3) - E(2) - D(1). A mempercepat adaptasi dan membangun kemampuan tim; B membantu target tetapi menciptakan ketergantungan; D menunggu, C minim dukungan, E menolak transformasi."
+  },
+  {
+    "id": "TKP-2026-025",
+    "category": "TKP",
+    "subtopic": "Adaptasi terhadap Perkembangan TIK",
+    "question": "Anda menerima tautan dokumen kerja melalui pesan pribadi dari akun yang tidak dikenal. Respons Anda...",
+    "options": [
+      {
+        "label": "A",
+        "text": "Membuka tautan dengan perangkat pribadi untuk memeriksa isinya.",
+        "score": 2
+      },
+      {
+        "label": "B",
+        "text": "Meneruskan tautan kepada rekan agar mereka menilai keamanannya.",
+        "score": 3
+      },
+      {
+        "label": "C",
+        "text": "Mengabaikan tanpa melaporkan karena bukan berasal dari sistem kantor.",
+        "score": 4
+      },
+      {
+        "label": "D",
+        "text": "Memverifikasi pengirim melalui kanal resmi, memindai sesuai prosedur, dan melaporkan jika mencurigakan.",
+        "score": 5
+      },
+      {
+        "label": "E",
+        "text": "Meminta pengirim mengirim ulang melalui kanal resmi sebelum membukanya.",
+        "score": 1
+      }
+    ],
+    "explanation": "Urutan Skor: D(5) - C(4) - B(3) - A(2) - E(1). D menerapkan verifikasi, kontrol keamanan, dan pelaporan; E aman tetapi belum memeriksa atau melaporkan risiko; C pasif, B menyebarkan risiko, A ceroboh."
+  },
+  {
+    "id": "TKP-2026-026",
+    "category": "TKP",
+    "subtopic": "Adaptasi terhadap Perkembangan TIK",
+    "question": "Sebelum mengunggah foto kegiatan kantor ke media sosial, Anda perlu...",
+    "options": [
+      {
+        "label": "A",
+        "text": "Mengunggah segera karena kegiatan tersebut bersifat positif.",
+        "score": 1
+      },
+      {
+        "label": "B",
+        "text": "Memeriksa izin publikasi, menyamarkan informasi sensitif, dan mengikuti pedoman media sosial instansi.",
+        "score": 2
+      },
+      {
+        "label": "C",
+        "text": "Meminta persetujuan informal dari rekan yang hadir.",
+        "score": 3
+      },
+      {
+        "label": "D",
+        "text": "Mengunggah dengan akun pribadi agar lebih cepat.",
+        "score": 4
+      },
+      {
+        "label": "E",
+        "text": "Memastikan tidak ada dokumen penting terlihat sebelum mengunggah.",
+        "score": 5
+      }
+    ],
+    "explanation": "Urutan Skor: E(5) - D(4) - C(3) - B(2) - A(1). B mengelola izin, privasi, dan jejak digital secara menyeluruh; E hanya memeriksa visual dan belum memastikan izin; C informal, A terburu-buru, D mengabaikan kanal resmi."
+  },
+  {
+    "id": "TKP-2026-027",
+    "category": "TKP",
+    "subtopic": "Adaptasi terhadap Perkembangan TIK",
+    "question": "Anda menemukan kata sandi akun kerja tertulis di kertas dekat komputer umum. Apa tindakan Anda?",
+    "options": [
+      {
+        "label": "A",
+        "text": "Mengambil foto sebagai bukti lalu menyimpannya di ponsel.",
+        "score": 5
+      },
+      {
+        "label": "B",
+        "text": "Mengingatkan pemilik akun dan meminta kertas segera disimpan.",
+        "score": 1
+      },
+      {
+        "label": "C",
+        "text": "Mengamankan kertas, memberi tahu pemilik dan petugas keamanan informasi, lalu menyarankan penggantian kata sandi.",
+        "score": 2
+      },
+      {
+        "label": "D",
+        "text": "Membiarkan karena akun tersebut bukan milik Anda.",
+        "score": 3
+      },
+      {
+        "label": "E",
+        "text": "Membuang kertas agar tidak dibaca orang lain.",
+        "score": 4
+      }
+    ],
+    "explanation": "Urutan Skor: A(5) - E(4) - D(3) - C(2) - B(1). C mengurangi paparan, melakukan eskalasi, dan memulihkan keamanan; B mengingatkan tetapi belum memastikan insiden ditangani; E menghilangkan bukti, D pasif, A memperbanyak risiko."
+  },
+  {
+    "id": "TKP-2026-028",
+    "category": "TKP",
+    "subtopic": "Adaptasi terhadap Perkembangan TIK",
+    "question": "Sistem digital baru memperlihatkan data yang tidak konsisten dengan arsip lama. Anda...",
+    "options": [
+      {
+        "label": "A",
+        "text": "Memilih data yang paling menguntungkan pekerjaan Anda.",
+        "score": 4
+      },
+      {
+        "label": "B",
+        "text": "Menghapus data yang berbeda agar sistem tampak rapi.",
+        "score": 5
+      },
+      {
+        "label": "C",
+        "text": "Menggunakan data lama sementara tanpa mencatat perbedaan.",
+        "score": 1
+      },
+      {
+        "label": "D",
+        "text": "Membandingkan sumber, mencatat anomali, dan mengeskalasi untuk validasi sebelum mengubah data.",
+        "score": 2
+      },
+      {
+        "label": "E",
+        "text": "Meminta pengelola sistem memeriksa perbedaan tersebut sambil menahan perubahan.",
+        "score": 3
+      }
+    ],
+    "explanation": "Urutan Skor: B(5) - A(4) - E(3) - D(2) - C(1). D menjaga integritas data dengan verifikasi dan jejak perubahan; E berhati-hati tetapi belum memberi analisis awal; C tanpa catatan, B destruktif, A tidak berintegritas."
+  },
+  {
+    "id": "TKP-2026-029",
+    "category": "TKP",
+    "subtopic": "Adaptasi terhadap Perkembangan TIK",
+    "question": "Rekan meminta Anda membagikan akun aplikasi karena ia belum mendapat akses. Anda...",
+    "options": [
+      {
+        "label": "A",
+        "text": "Memberikan akun sebentar dengan meminta rekan tidak mengubah pengaturan.",
+        "score": 3
+      },
+      {
+        "label": "B",
+        "text": "Meminjamkan akun hanya untuk tugas yang mendesak.",
+        "score": 4
+      },
+      {
+        "label": "C",
+        "text": "Menolak berbagi kredensial, membantu mengajukan akses resmi, dan memberi tahu atasan bila pekerjaan terhambat.",
+        "score": 5
+      },
+      {
+        "label": "D",
+        "text": "Mengerjakan tugas rekan menggunakan akun Anda.",
+        "score": 1
+      },
+      {
+        "label": "E",
+        "text": "Menyarankan rekan menunggu sampai akses otomatis terbuka.",
+        "score": 2
+      }
+    ],
+    "explanation": "Urutan Skor: C(5) - B(4) - A(3) - E(2) - D(1). C menjaga akuntabilitas akses sambil memberi solusi resmi; D membantu tetapi mengaburkan jejak pengguna; B dan A tetap melanggar kontrol, E tidak membantu penyelesaian."
+  },
+  {
+    "id": "TKP-2026-030",
+    "category": "TKP",
+    "subtopic": "Adaptasi terhadap Perkembangan TIK",
+    "question": "Setelah mengikuti pelatihan teknologi, Anda ingin menerapkan fitur baru dalam proses kerja. Langkah terbaik...",
+    "options": [
+      {
+        "label": "A",
+        "text": "Mencoba langsung pada seluruh data agar manfaatnya segera terlihat.",
+        "score": 2
+      },
+      {
+        "label": "B",
+        "text": "Menyimpan pengetahuan itu sendiri agar menjadi keunggulan pribadi.",
+        "score": 3
+      },
+      {
+        "label": "C",
+        "text": "Membuat uji coba terbatas, mengukur hasil, meminta umpan balik, lalu menyusun rekomendasi penerapan.",
+        "score": 4
+      },
+      {
+        "label": "D",
+        "text": "Mendemonstrasikan fitur kepada tim tanpa menguji risikonya.",
+        "score": 5
+      },
+      {
+        "label": "E",
+        "text": "Mengusulkan penerapan setelah memastikan kebutuhan dan risiko bersama tim.",
+        "score": 1
+      }
+    ],
+    "explanation": "Urutan Skor: D(5) - C(4) - B(3) - A(2) - E(1). C menggabungkan eksperimen aman, bukti, dan pembelajaran; E solutif tetapi belum melakukan uji; D berbagi tanpa validasi, A berisiko, B tidak kolaboratif."
+  },
+  {
+    "id": "TKP-2026-031",
+    "category": "TKP",
+    "subtopic": "Anti Radikalisme",
+    "question": "Komentar lama Anda di media sosial ternyata disalahpahami dan beredar luas. Anda...",
+    "options": [
+      {
+        "label": "A",
+        "text": "Menghapus akun agar isu segera hilang.",
+        "score": 1
+      },
+      {
+        "label": "B",
+        "text": "Menyerang balik orang yang menyebarkan komentar tersebut.",
+        "score": 2
+      },
+      {
+        "label": "C",
+        "text": "Membiarkan karena komentar itu sudah lama.",
+        "score": 3
+      },
+      {
+        "label": "D",
+        "text": "Memberi klarifikasi dengan tenang, mengakui bagian yang kurang tepat, dan memperbaiki pengaturan privasi.",
+        "score": 4
+      },
+      {
+        "label": "E",
+        "text": "Meminta platform menghapus komentar tanpa memberi klarifikasi publik.",
+        "score": 5
+      }
+    ],
+    "explanation": "Urutan Skor: E(5) - D(4) - C(3) - B(2) - A(1). D bertanggung jawab terhadap jejak digital dan memperbaiki dampak; E membatasi sebaran tetapi tanpa pembelajaran publik; C pasif, A tidak proporsional, B memperburuk konflik."
+  },
+  {
+    "id": "TKP-2026-032",
+    "category": "TKP",
+    "subtopic": "Profesionalisme",
+    "question": "Anda menyadari laporan yang hampir dikirim mengandung angka yang belum diverifikasi. Anda...",
+    "options": [
+      {
+        "label": "A",
+        "text": "Mengirim laporan karena tenggat sudah dekat lalu memperbaikinya jika dipersoalkan.",
+        "score": 5
+      },
+      {
+        "label": "B",
+        "text": "Menandai angka tersebut, memverifikasi sumber, dan memberi tahu pihak terkait bila tenggat perlu disesuaikan.",
+        "score": 1
+      },
+      {
+        "label": "C",
+        "text": "Meminta rekan memeriksa setelah laporan dikirim.",
+        "score": 2
+      },
+      {
+        "label": "D",
+        "text": "Menghapus angka itu agar laporan tampak aman.",
+        "score": 3
+      },
+      {
+        "label": "E",
+        "text": "Menunda pengiriman sebentar untuk memeriksa sumber utama.",
+        "score": 4
+      }
+    ],
+    "explanation": "Urutan Skor: A(5) - E(4) - D(3) - C(2) - B(1). B mengutamakan akurasi, transparansi, dan pengelolaan tenggat; E hati-hati tetapi belum mengomunikasikan dampak; C terlambat, A ceroboh, D memanipulasi kelengkapan."
+  },
+  {
+    "id": "TKP-2026-033",
+    "category": "TKP",
+    "subtopic": "Profesionalisme",
+    "question": "Atasan memberi Anda tugas di luar keahlian utama dengan tenggat ketat. Apa respons terbaik?",
+    "options": [
+      {
+        "label": "A",
+        "text": "Menerima tanpa bertanya agar terlihat mampu.",
+        "score": 4
+      },
+      {
+        "label": "B",
+        "text": "Menolak karena tugas itu bukan uraian pekerjaan Anda.",
+        "score": 5
+      },
+      {
+        "label": "C",
+        "text": "Memetakan kebutuhan, meminta arahan atau mentor, menyepakati target realistis, dan tetap bertanggung jawab atas hasil.",
+        "score": 1
+      },
+      {
+        "label": "D",
+        "text": "Mengerjakan bagian yang mudah lalu menyerahkan sisanya kepada atasan.",
+        "score": 2
+      },
+      {
+        "label": "E",
+        "text": "Mencari referensi dan meminta waktu tambahan bila risiko mutu teridentifikasi.",
+        "score": 3
+      }
+    ],
+    "explanation": "Urutan Skor: B(5) - A(4) - E(3) - D(2) - C(1). C menunjukkan kemauan belajar sekaligus akuntabilitas dan perencanaan; E baik tetapi belum memastikan pendampingan; D parsial, A tidak realistis, B tidak adaptif."
+  },
+  {
+    "id": "TKP-2026-034",
+    "category": "TKP",
+    "subtopic": "Profesionalisme",
+    "question": "Anda menemukan kesalahan kecil pada dokumen yang telah disetujui. Tindakan Anda...",
+    "options": [
+      {
+        "label": "A",
+        "text": "Memperbaiki diam-diam tanpa menyimpan catatan perubahan.",
+        "score": 3
+      },
+      {
+        "label": "B",
+        "text": "Membiarkan karena dokumen sudah disetujui.",
+        "score": 4
+      },
+      {
+        "label": "C",
+        "text": "Meminta rekan lain memperbaikinya agar nama Anda tidak terkait.",
+        "score": 5
+      },
+      {
+        "label": "D",
+        "text": "Menyampaikan kesalahan, mengusulkan koreksi melalui jalur persetujuan, dan mendokumentasikan revisi.",
+        "score": 1
+      },
+      {
+        "label": "E",
+        "text": "Memberi tahu pemilik dokumen dan menyiapkan versi koreksi untuk ditinjau.",
+        "score": 2
+      }
+    ],
+    "explanation": "Urutan Skor: C(5) - B(4) - A(3) - E(2) - D(1). D menjaga integritas, kontrol perubahan, dan akuntabilitas; E konstruktif tetapi belum menyebut dokumentasi/jalur persetujuan; A tanpa jejak, C menghindar, B membiarkan kesalahan."
+  },
+  {
+    "id": "TKP-2026-035",
+    "category": "TKP",
+    "subtopic": "Profesionalisme",
+    "question": "Dua pekerjaan penting memiliki tenggat pada hari yang sama. Anda...",
+    "options": [
+      {
+        "label": "A",
+        "text": "Mengerjakan yang paling mudah lebih dahulu tanpa memberi tahu siapa pun.",
+        "score": 2
+      },
+      {
+        "label": "B",
+        "text": "Menetapkan prioritas berdasarkan dampak, mengomunikasikan kapasitas, dan menyusun jadwal atau pembagian tugas.",
+        "score": 3
+      },
+      {
+        "label": "C",
+        "text": "Mengerjakan keduanya bergantian tanpa menetapkan target antara.",
+        "score": 4
+      },
+      {
+        "label": "D",
+        "text": "Memilih pekerjaan dari atasan yang paling tinggi jabatannya.",
+        "score": 5
+      },
+      {
+        "label": "E",
+        "text": "Menunggu sampai salah satu pekerjaan ditanyakan.",
+        "score": 1
+      }
+    ],
+    "explanation": "Urutan Skor: D(5) - C(4) - B(3) - A(2) - E(1). B memakai analisis dampak, komunikasi, dan rencana; D cepat tetapi tidak menilai prioritas objektif; A dan C tanpa pengelolaan, E pasif."
+  },
+  {
+    "id": "TKP-2026-036",
+    "category": "TKP",
+    "subtopic": "Profesionalisme",
+    "question": "Seorang rekan meminta Anda menandatangani daftar hadir untuknya yang datang terlambat. Anda...",
+    "options": [
+      {
+        "label": "A",
+        "text": "Menolak, menjelaskan pentingnya pencatatan yang benar, dan menyarankan rekan mengikuti prosedur koreksi resmi.",
+        "score": 1
+      },
+      {
+        "label": "B",
+        "text": "Menolak tetapi tidak menjelaskan agar tidak terjadi konflik.",
+        "score": 2
+      },
+      {
+        "label": "C",
+        "text": "Menandatangani sekali karena rekan memiliki alasan pribadi.",
+        "score": 3
+      },
+      {
+        "label": "D",
+        "text": "Meminta rekan mengganti bantuan tersebut di lain waktu.",
+        "score": 4
+      },
+      {
+        "label": "E",
+        "text": "Meminta rekan menjelaskan alasannya sebelum memutuskan.",
+        "score": 5
+      }
+    ],
+    "explanation": "Urutan Skor: E(5) - D(4) - C(3) - B(2) - A(1). A tegas, edukatif, dan menjaga integritas administrasi; B menolak tetapi kehilangan kesempatan membina; E menunda prinsip, C dan D membuka praktik tidak jujur."
+  },
+  {
+    "id": "TKP-2026-037",
+    "category": "TKP",
+    "subtopic": "Profesionalisme",
+    "question": "Hasil kerja Anda dikritik karena belum memenuhi standar kualitas. Respons Anda...",
+    "options": [
+      {
+        "label": "A",
+        "text": "Membela diri dengan menjelaskan bahwa tenggatnya sangat singkat.",
+        "score": 5
+      },
+      {
+        "label": "B",
+        "text": "Meminta contoh standar, menganalisis kesenjangan, memperbaiki hasil, dan menyepakati pemeriksaan berikutnya.",
+        "score": 1
+      },
+      {
+        "label": "C",
+        "text": "Memperbaiki bagian yang paling sering dikritik tanpa meninjau keseluruhan.",
+        "score": 2
+      },
+      {
+        "label": "D",
+        "text": "Menerima masukan, meminta waktu revisi, dan mengirim versi perbaikan.",
+        "score": 3
+      },
+      {
+        "label": "E",
+        "text": "Mengabaikan kritik karena hasil sudah dikerjakan dengan usaha maksimal.",
+        "score": 4
+      }
+    ],
+    "explanation": "Urutan Skor: A(5) - E(4) - D(3) - C(2) - B(1). B mengubah kritik menjadi pembelajaran sistematis dan kontrol mutu; D responsif tetapi belum menganalisis standar secara mendalam; C parsial, A defensif, E menolak perbaikan."
+  },
+  {
+    "id": "TKP-2026-038",
+    "category": "TKP",
+    "subtopic": "Profesionalisme",
+    "question": "Anda diminta menyusun rekomendasi berdasarkan data yang belum lengkap. Anda...",
+    "options": [
+      {
+        "label": "A",
+        "text": "Mengisi kekosongan dengan perkiraan agar rekomendasi terlihat lengkap.",
+        "score": 4
+      },
+      {
+        "label": "B",
+        "text": "Menunda tanpa memberi penjelasan sampai seluruh data tersedia.",
+        "score": 5
+      },
+      {
+        "label": "C",
+        "text": "Menyajikan data yang ada dengan keterbatasan, meminta data tambahan, dan memberi rekomendasi bersyarat.",
+        "score": 1
+      },
+      {
+        "label": "D",
+        "text": "Meminta rekan menambahkan data tanpa menjelaskan tujuan analisis.",
+        "score": 2
+      },
+      {
+        "label": "E",
+        "text": "Memberi rekomendasi awal dan menyebutkan data yang masih perlu dikonfirmasi.",
+        "score": 3
+      }
+    ],
+    "explanation": "Urutan Skor: B(5) - A(4) - E(3) - D(2) - C(1). C transparan, analitis, dan tetap membantu keputusan; E baik tetapi belum mengatur permintaan data tambahan; D kurang akuntabel, B menunda, A mengarang."
+  },
+  {
+    "id": "TKP-2026-039",
+    "category": "TKP",
+    "subtopic": "Profesionalisme",
+    "question": "Anda berjanji mengirim hasil pada Jumat, tetapi hambatan teknis membuat tenggat berisiko terlewat. Anda...",
+    "options": [
+      {
+        "label": "A",
+        "text": "Menunggu sampai Jumat untuk melihat apakah hambatan selesai sendiri.",
+        "score": 3
+      },
+      {
+        "label": "B",
+        "text": "Mengirim hasil seadanya agar janji dianggap terpenuhi.",
+        "score": 4
+      },
+      {
+        "label": "C",
+        "text": "Memberi kabar saat hambatan diketahui, menawarkan jadwal realistis, dan mengirim bagian yang sudah tervalidasi.",
+        "score": 5
+      },
+      {
+        "label": "D",
+        "text": "Meminta rekan mengambil alih tanpa menjelaskan detail pekerjaan.",
+        "score": 1
+      },
+      {
+        "label": "E",
+        "text": "Meminta perpanjangan dan berusaha menyelesaikan hasil dengan kualitas yang sama.",
+        "score": 2
+      }
+    ],
+    "explanation": "Urutan Skor: C(5) - B(4) - A(3) - E(2) - D(1). C transparan, proaktif, dan menjaga kualitas melalui hasil tervalidasi; E baik tetapi belum memberi mitigasi parsial; D kurang akuntabel, B mengorbankan mutu, A menunggu."
+  },
+  {
+    "id": "TKP-2026-040",
+    "category": "TKP",
+    "subtopic": "Anti Radikalisme",
+    "question": "Dalam diskusi, seseorang menyatakan kekerasan boleh dilakukan untuk memaksakan keyakinan. Anda...",
+    "options": [
+      {
+        "label": "A",
+        "text": "Membiarkan karena itu hanya pendapat pribadi.",
+        "score": 2
+      },
+      {
+        "label": "B",
+        "text": "Menanggapi tegas bahwa kekerasan dan pemaksaan tidak dapat dibenarkan, mengajak kembali pada dialog damai, dan melaporkan bila ada ancaman nyata.",
+        "score": 3
+      },
+      {
+        "label": "C",
+        "text": "Mengubah topik agar diskusi tidak memanas.",
+        "score": 4
+      },
+      {
+        "label": "D",
+        "text": "Membantah dengan kata-kata keras agar pembicara merasa tertekan.",
+        "score": 5
+      },
+      {
+        "label": "E",
+        "text": "Menyampaikan keberatan dan mengajak pembicara memeriksa sumber yang kredibel.",
+        "score": 1
+      }
+    ],
+    "explanation": "Urutan Skor: D(5) - C(4) - B(3) - A(2) - E(1). B tegas menolak kekerasan, edukatif, dan memiliki jalur pelaporan; E konstruktif tetapi belum menegaskan batas kekerasan atau eskalasi; C menghindar, A membiarkan, D membalas secara agresif."
+  },
+  {
+    "id": "TKP-2026-041",
+    "category": "TKP",
+    "subtopic": "Anti Radikalisme",
+    "question": "Grup percakapan kantor menerima materi yang menghasut kebencian terhadap kelompok tertentu. Tindakan Anda...",
+    "options": [
+      {
+        "label": "A",
+        "text": "Menyimpan materi tersebut untuk berjaga-jaga.",
+        "score": 1
+      },
+      {
+        "label": "B",
+        "text": "Mengingatkan pengirim secara pribadi agar lebih berhati-hati.",
+        "score": 2
+      },
+      {
+        "label": "C",
+        "text": "Tidak meneruskan, menegaskan bahwa ujaran kebencian bertentangan dengan nilai bersama, mengamankan bukti, dan melapor melalui kanal resmi.",
+        "score": 3
+      },
+      {
+        "label": "D",
+        "text": "Membalas dengan materi yang menyerang kelompok pengirim.",
+        "score": 4
+      },
+      {
+        "label": "E",
+        "text": "Keluar dari grup tanpa memberi penjelasan.",
+        "score": 5
+      }
+    ],
+    "explanation": "Urutan Skor: E(5) - D(4) - C(3) - B(2) - A(1). C menghentikan penyebaran, mendidik, dan mengaktifkan penanganan resmi; B baik tetapi privat dan belum mengamankan eskalasi; E menghindar, D membalas kebencian, A menyimpan risiko."
+  },
+  {
+    "id": "TKP-2026-042",
+    "category": "TKP",
+    "subtopic": "Anti Radikalisme",
+    "question": "Seorang teman mengajak Anda menghadiri pertemuan tertutup yang meminta ketaatan mutlak dan menolak semua perbedaan. Anda...",
+    "options": [
+      {
+        "label": "A",
+        "text": "Mengikuti sekali untuk mengetahui isi pertemuan.",
+        "score": 5
+      },
+      {
+        "label": "B",
+        "text": "Menolak ajakan dengan tegas, menjelaskan pentingnya kebebasan berpikir dan menghormati perbedaan, lalu mencari bantuan bila ada indikasi ancaman.",
+        "score": 1
+      },
+      {
+        "label": "C",
+        "text": "Mengatakan tidak bisa hadir tanpa menjelaskan alasan.",
+        "score": 2
+      },
+      {
+        "label": "D",
+        "text": "Menanyakan agenda dan identitas penyelenggara sebelum memutuskan.",
+        "score": 3
+      },
+      {
+        "label": "E",
+        "text": "Menyebarkan ajakan tersebut agar orang lain ikut menilai.",
+        "score": 4
+      }
+    ],
+    "explanation": "Urutan Skor: A(5) - E(4) - D(3) - C(2) - B(1). B menetapkan batas tegas, edukatif, dan peka terhadap keselamatan; D berhati-hati tetapi masih membuka keterlibatan; C menolak tanpa edukasi, A berisiko, E memperluas sebaran."
+  },
+  {
+    "id": "TKP-2026-043",
+    "category": "TKP",
+    "subtopic": "Anti Radikalisme",
+    "question": "Di tempat kerja muncul ajakan untuk mengucilkan rekan karena keyakinannya berbeda. Anda...",
+    "options": [
+      {
+        "label": "A",
+        "text": "Mengingatkan bahwa perbedaan keyakinan harus dihormati dan menolak ikut mengucilkan, lalu melapor bila tekanan berlanjut.",
+        "score": 4
+      },
+      {
+        "label": "B",
+        "text": "Tidak ikut mengucilkan tetapi membiarkan kelompok lain menentukan sikap.",
+        "score": 5
+      },
+      {
+        "label": "C",
+        "text": "Membela rekan tersebut dengan menghina balik kelompok yang mengajak.",
+        "score": 1
+      },
+      {
+        "label": "D",
+        "text": "Menyampaikan keberatan kepada pengajak secara pribadi.",
+        "score": 2
+      },
+      {
+        "label": "E",
+        "text": "Menjauh dari semua pihak agar tidak terlibat.",
+        "score": 3
+      }
+    ],
+    "explanation": "Urutan Skor: B(5) - A(4) - E(3) - D(2) - C(1). A tegas menolak diskriminasi, menghormati keyakinan, dan menyiapkan eskalasi; D baik tetapi belum menyatakan sikap di ruang sosial; B dan E pasif, C membalas dengan serangan."
+  },
+  {
+    "id": "TKP-2026-044",
+    "category": "TKP",
+    "subtopic": "Anti Radikalisme",
+    "question": "Anda mendengar rencana penyerangan terhadap fasilitas umum dalam percakapan tertutup. Apa tindakan Anda?",
+    "options": [
+      {
+        "label": "A",
+        "text": "Mengonfirmasi rencana itu dengan menanyakan detail lebih banyak kepada pelaku.",
+        "score": 3
+      },
+      {
+        "label": "B",
+        "text": "Menyebarkan informasi tersebut di media sosial agar masyarakat waspada.",
+        "score": 4
+      },
+      {
+        "label": "C",
+        "text": "Mengabaikannya karena belum tentu benar.",
+        "score": 5
+      },
+      {
+        "label": "D",
+        "text": "Segera mengamankan informasi yang relevan dan melaporkannya melalui kanal keamanan resmi tanpa melakukan konfrontasi.",
+        "score": 1
+      },
+      {
+        "label": "E",
+        "text": "Memberi tahu atasan dan meminta arahan pelaporan kepada pihak berwenang.",
+        "score": 2
+      }
+    ],
+    "explanation": "Urutan Skor: C(5) - B(4) - A(3) - E(2) - D(1). D cepat, aman, dan menggunakan kanal resmi tanpa memperbesar risiko; E positif tetapi menambah satu tahap sebelum pelaporan; A dapat membahayakan, B menyebarkan kepanikan, C mengabaikan ancaman."
+  },
+  {
+    "id": "TKP-2026-045",
+    "category": "TKP",
+    "subtopic": "Anti Radikalisme",
+    "question": "Rekan menyebarkan narasi bahwa hanya satu kelompok yang berhak memimpin dan kelompok lain harus dipaksa tunduk. Anda...",
+    "options": [
+      {
+        "label": "A",
+        "text": "Membalas narasi itu dengan kampanye yang merendahkan kelompok tersebut.",
+        "score": 2
+      },
+      {
+        "label": "B",
+        "text": "Diam agar tidak dianggap ikut berpolitik.",
+        "score": 3
+      },
+      {
+        "label": "C",
+        "text": "Mengajak rekan berdiskusi berbasis fakta, menegaskan prinsip kesetaraan dan penolakan pemaksaan, serta melaporkan konten jika melanggar aturan.",
+        "score": 4
+      },
+      {
+        "label": "D",
+        "text": "Meminta rekan menghapus narasi itu secara pribadi.",
+        "score": 5
+      },
+      {
+        "label": "E",
+        "text": "Menandai konten tersebut kepada moderator platform.",
+        "score": 1
+      }
+    ],
+    "explanation": "Urutan Skor: D(5) - C(4) - B(3) - A(2) - E(1). C tegas sekaligus edukatif, menolak dominasi dan pemaksaan melalui fakta serta aturan; D mengurangi paparan tetapi belum memberi pemahaman; E hanya tindakan platform, A membalas polarisasi, B pasif."
+  }
+]
